@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A respectful tribute to Chhatrapati Shivaji Maharaj — Founder of the Maratha Empire. Warrior, Visionary, King." />
+  <title>Chhatrapati Shivaji Maharaj Jayanti — Tribute</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== JAYANTI TOP BANNER ========== -->
+  <div class="jayanti-banner" id="jayanti-banner">
+    <div class="banner-inner">
+      <span class="banner-icon">🪔</span>
+      <span class="banner-text" data-key="jayantiBanner">Celebrating Shivaji Maharaj Jayanti</span>
+      <span class="banner-icon">🪔</span>
+    </div>
+  </div>
+
+  <!-- ========== STICKY NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">⚔️</span>
+      <span class="nav-title" data-key="navBrand">Shivaji Maharaj</span>
+    </div>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about" data-key="navAbout">About</a></li>
+      <li><a href="#timeline" data-key="navTimeline">Timeline</a></li>
+      <li><a href="#achievements" data-key="navAchievements">Achievements</a></li>
+      <li><a href="#quote" data-key="navQuote">Legacy</a></li>
+    </ul>
+
+    <div class="nav-controls">
+      <!-- Language Toggle -->
+      <button class="lang-toggle" id="lang-toggle" aria-label="Toggle Language">
+        <span class="lang-active" id="lang-label">EN</span>
+        <span class="lang-divider">|</span>
+        <span class="lang-inactive">हि</span>
+      </button>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-particles" id="hero-particles"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal-up">
+        <span>🏰</span>
+        <span data-key="heroEra">1630 — 1680 CE</span>
+      </div>
+
+      <h1 class="hero-title reveal-up" data-key="heroTitle">Chhatrapati Shivaji Maharaj</h1>
+      <p class="hero-subtitle reveal-up" data-key="heroSubtitle">Founder of the Maratha Empire</p>
+      <p class="hero-tagline reveal-up">
+        <span data-key="heroTagline">Warrior • Visionary • King</span>
+      </p>
+
+      <a href="#about" class="hero-btn reveal-up" data-key="heroCta">Explore History</a>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section class="about-section section" id="about">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <p class="section-label" data-key="aboutLabel">Life &amp; Legacy</p>
+        <h2 class="section-title" data-key="aboutTitle">The Lion of the Sahyadris</h2>
+        <div class="divider-gold"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-image-wrap reveal-left">
+          <div class="about-image-frame">
+            <div class="about-image-inner">
+              <!-- Stylised portrait using CSS + icon -->
+              <div class="portrait-art">
+                <div class="portrait-crown">👑</div>
+                <div class="portrait-symbol">⚔️</div>
+                <div class="portrait-base">🛡️</div>
+              </div>
+            </div>
+          </div>
+          <div class="about-stat-row">
+            <div class="stat-chip">
+              <strong>350+</strong>
+              <span data-key="statForts">Forts Captured</span>
+            </div>
+            <div class="stat-chip">
+              <strong>1674</strong>
+              <span data-key="statCoro">Coronation Year</span>
+            </div>
+            <div class="stat-chip">
+              <strong>∞</strong>
+              <span data-key="statLegacy">Legacy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text reveal-right">
+          <p class="about-bio" data-key="aboutBio">
+            Born on February 19, 1630, at Shivneri Fort in the Pune district, Chhatrapati Shivaji Maharaj was destined for greatness. 
+            Son of Shahaji Bhonsale and the indomitable Jijabai, he grew up imbibing the epics of the Ramayana and Mahabharata,
+            fuelling a fire that would forge an empire. By the age of 15, he had rallied the Mavla warriors and sworn an oath of 
+            Swarajya — self-rule — on the sacred hill of Raireshwar. He captured fort after fort, outwitted the Mughal general 
+            Afzal Khan, escaped the clutches of Aurangzeb, and in 1674 was crowned Chhatrapati at Raigad Fort in a ceremony that 
+            proclaimed to the world: Hindustan has a new sovereign. His navy, his forts, his law — all were centuries ahead of 
+            their time. He did not just conquer land; he conquered hearts.
+          </p>
+          <p class="about-bio about-bio-hindi" data-key="aboutBioHindi">
+            छत्रपति शिवाजी महाराज का जन्म 19 फरवरी 1630 को पुणे जिले के शिवनेरी किले में हुआ था। शाहजी भोसले और वीर जिजाबाई के पुत्र शिवाजी ने बचपन से ही रामायण और महाभारत की कथाओं से प्रेरणा ली। मात्र 15 वर्ष की आयु में उन्होंने रायरेश्वर की पहाड़ी पर स्वराज्य का संकल्प लिया। उन्होंने एक के बाद एक किले जीते, अफजल खान को परास्त किया और औरंगजेब की कैद से बाहर निकले। सन् 1674 में रायगड किले पर छत्रपति के रूप में उनका राज्याभिषेक हुआ। उनकी नौसेना, उनके किले और उनके न्यायपूर्ण शासन ने इतिहास में एक अमिट छाप छोड़ी।
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TIMELINE SECTION ========== -->
+  <section class="timeline-section section" id="timeline">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <p class="section-label" data-key="timelineLabel">Journey Through Time</p>
+        <h2 class="section-title" data-key="timelineTitle">History in the Making</h2>
+        <div class="divider-gold"></div>
+      </div>
+
+      <div class="timeline-grid">
+
+        <!-- Card 1 -->
+        <div class="timeline-card reveal-scale" data-delay="0">
+          <div class="timeline-year">1630</div>
+          <div class="timeline-icon">🏰</div>
+          <h3 class="timeline-event" data-key="t1Title">Birth at Shivneri Fort</h3>
+          <p class="timeline-desc" data-key="t1Desc">
+            Born to Jijabai and Shahaji Bhonsale, Shivaji entered the world at the Shivneri Fort — a birth that would reshape the Indian subcontinent.
+          </p>
+          <p class="timeline-hindi" data-key="t1Hindi">जिजाबाई और शाहजी भोसले के घर शिवनेरी किले में एक महान योद्धा का जन्म हुआ।</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="timeline-card reveal-scale" data-delay="100">
+          <div class="timeline-year">1645</div>
+          <div class="timeline-icon">🗡️</div>
+          <h3 class="timeline-event" data-key="t2Title">Oath of Swarajya</h3>
+          <p class="timeline-desc" data-key="t2Desc">
+            At the sacred Raireshwar temple, a 15-year-old Shivaji took a blood oath with his Mavla companions to establish Swarajya — the rule of the people.
+          </p>
+          <p class="timeline-hindi" data-key="t2Hindi">रायरेश्वर के मंदिर में 15 वर्ष की आयु में शिवाजी ने अपने साथियों संग स्वराज्य की शपथ ली।</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="timeline-card reveal-scale" data-delay="200">
+          <div class="timeline-year">1674</div>
+          <div class="timeline-icon">👑</div>
+          <h3 class="timeline-event" data-key="t3Title">Coronation at Raigad</h3>
+          <p class="timeline-desc" data-key="t3Desc">
+            On June 6, 1674, Shivaji was crowned Chhatrapati at Raigad Fort. The grand ceremony established the sovereign Maratha kingdom and electrified all of India.
+          </p>
+          <p class="timeline-hindi" data-key="t3Hindi">6 जून 1674 को रायगड किले पर शिवाजी का छत्रपति के रूप में राज्याभिषेक हुआ और मराठा साम्राज्य की नींव पड़ी।</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="timeline-card reveal-scale" data-delay="300">
+          <div class="timeline-year">1680</div>
+          <div class="timeline-icon">🌅</div>
+          <h3 class="timeline-event" data-key="t4Title">An Eternal Legacy</h3>
+          <p class="timeline-desc" data-key="t4Desc">
+            Though Shivaji departed this world in 1680, his vision lived on. The Maratha Empire endured for over a century after him, inspiring generations of freedom fighters.
+          </p>
+          <p class="timeline-hindi" data-key="t4Hindi">1680 में उनके महाप्रयाण के बाद भी मराठा साम्राज्य एक सदी से अधिक समय तक जीवित रहा और स्वतंत्रता संग्राम की प्रेरणा बना।</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ACHIEVEMENTS SECTION ========== -->
+  <section class="achievements-section section" id="achievements">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <p class="section-label" data-key="achLabel">Pillars of Greatness</p>
+        <h2 class="section-title" data-key="achTitle">Achievements</h2>
+        <div class="divider-gold"></div>
+      </div>
+
+      <div class="ach-grid">
+
+        <div class="ach-card reveal-scale" data-delay="0">
+          <div class="ach-icon-wrap">
+            <div class="ach-icon">🏛️</div>
+          </div>
+          <h3 data-key="ach1Title">Maratha Empire</h3>
+          <p data-key="ach1Desc">Carved a sovereign Hindu kingdom from the Deccan Plateau, establishing governance, law, and administration ahead of its era.</p>
+          <p class="ach-hindi" data-key="ach1Hindi">दक्कन में मराठा साम्राज्य की स्थापना — एक संप्रभु हिंदू राज्य।</p>
+        </div>
+
+        <div class="ach-card reveal-scale" data-delay="100">
+          <div class="ach-icon-wrap">
+            <div class="ach-icon">⚓</div>
+          </div>
+          <h3 data-key="ach2Title">Naval Power</h3>
+          <p data-key="ach2Desc">Built India's first indigenous navy — a fleet of warships that challenged European colonial powers on the western coast.</p>
+          <p class="ach-hindi" data-key="ach2Hindi">भारत की पहली स्वदेशी नौसेना का निर्माण — यूरोपीय शक्तियों को ललकार।</p>
+        </div>
+
+        <div class="ach-card reveal-scale" data-delay="200">
+          <div class="ach-icon-wrap">
+            <div class="ach-icon">🏯</div>
+          </div>
+          <h3 data-key="ach3Title">Fort Architecture</h3>
+          <p data-key="ach3Desc">Controlled over 350 strategic mountain forts, designing them with an engineering brilliance that defied contemporary warfare.</p>
+          <p class="ach-hindi" data-key="ach3Hindi">350 से अधिक किलों पर नियंत्रण — अद्भुत सैन्य स्थापत्य कला।</p>
+        </div>
+
+        <div class="ach-card reveal-scale" data-delay="300">
+          <div class="ach-icon-wrap">
+            <div class="ach-icon">🗡️</div>
+          </div>
+          <h3 data-key="ach4Title">Guerrilla Warfare</h3>
+          <p data-key="ach4Desc">Pioneered the Ganimi Kava — guerrilla tactics that paralysed larger armies and became a textbook strategy across the world.</p>
+          <p class="ach-hindi" data-key="ach4Hindi">गनिमी कावा — छापामार युद्धनीति जो विश्व इतिहास में अद्वितीय रही।</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== QUOTE / PARALLAX SECTION ========== -->
+  <section class="quote-section" id="quote">
+    <div class="quote-overlay"></div>
+    <div class="quote-content reveal-up">
+      <div class="quote-ornament">❝</div>
+      <blockquote class="quote-text" data-key="quoteText">
+        Freedom is a boon which everyone deserves
+      </blockquote>
+      <p class="quote-attribution" data-key="quoteAttr">— Chhatrapati Shivaji Maharaj</p>
+      <p class="quote-hindi" data-key="quoteHindi">स्वराज्य हा माझा जन्मसिद्ध हक्क आहे</p>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-emblem">⚔️ 🛡️ ⚔️</div>
+      <p class="footer-salute">जय भवानी &nbsp;|&nbsp; जय शिवाजी</p>
+      <p class="footer-note" data-key="footerNote">Designed with respect &amp; devotion</p>
+      <div class="footer-divider"></div>
+      <p class="footer-copy">© 2026 — Tribute to a Legend</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

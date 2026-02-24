@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💖 Happy Birthday, My Love ❤️</title>
+    <meta name="description"
+        content="A heartfelt birthday surprise for the most beautiful soul in my life. Every word here is wrapped in love 💕" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════════
+       CANVAS: Confetti + Floating Hearts
+  ═══════════════════════════════════════════════ -->
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <!-- ═══════════════════════════════════════════════
+       SECTION 1 — HERO (Full-Screen) 💕
+  ═══════════════════════════════════════════════ -->
+    <section id="hero" class="hero">
+        <div class="hero__overlay"></div>
+
+        <div class="hero__content">
+            <div class="hero__hearts-ring">💖 💗 💕 💘 💝 💖</div>
+            <p class="hero__tagline fade-in">✨ Even miles apart, you are always in my heart ❤️ ✨</p>
+            <h1 class="hero__title fade-in delay-1">
+                Happy Birthday,<br />
+                <span class="highlight">💗 [Her Name] 💗</span>
+            </h1>
+            <p class="hero__sub fade-in delay-2">🌹 तुम मेरी दुनिया हो… तुम मेरी जान हो 🌹</p>
+            <button id="openSurprise" class="btn btn--primary fade-in delay-3">
+                Open Your Surprise 🎁💝
+            </button>
+            <p class="hero__hint fade-in delay-4">✨ Scroll down to unlock your gift ✨</p>
+        </div>
+
+        <div class="scroll-indicator fade-in delay-5">
+            <span>💕</span>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+       PIN LOCK SCREEN — Secure dial pad 🔐💖
+  ═══════════════════════════════════════════════ -->
+    <section id="lockScreen" class="lock section">
+        <div class="lock__card">
+            <!-- Decorative floating hearts -->
+            <div class="lock__deco lock__deco--tl">💕</div>
+            <div class="lock__deco lock__deco--tr">🌹</div>
+            <div class="lock__deco lock__deco--bl">💖</div>
+            <div class="lock__deco lock__deco--br">✨</div>
+
+            <!-- Lock icon -->
+            <div class="lock__icon" id="lockIconEl">🔐</div>
+
+            <!-- Title -->
+            <h2 class="lock__title">Enter the Secret Code to Unlock Your Surprise ❤️</h2>
+            <p class="lock__subtitle">💌 सिर्फ तुम जानती हो ये राज़ 💌</p>
+
+            <!-- PIN dot display -->
+            <div class="lock__display" id="pinDisplay" aria-label="PIN entry display">
+                <span class="pin__dot" id="dot0" aria-hidden="true"></span>
+                <span class="pin__dot" id="dot1" aria-hidden="true"></span>
+                <span class="pin__dot" id="dot2" aria-hidden="true"></span>
+                <span class="pin__dot" id="dot3" aria-hidden="true"></span>
+            </div>
+
+            <!-- Error message -->
+            <p class="lock__error" id="lockError" aria-live="assertive"></p>
+
+            <!-- Dial pad -->
+            <div class="dialpad" id="dialPad" role="group" aria-label="PIN dial pad">
+                <!-- Row 1: 1 2 3 -->
+                <button class="dialpad__btn" data-digit="1" aria-label="1">1</button>
+                <button class="dialpad__btn" data-digit="2" aria-label="2">2</button>
+                <button class="dialpad__btn" data-digit="3" aria-label="3">3</button>
+                <!-- Row 2: 4 5 6 -->
+                <button class="dialpad__btn" data-digit="4" aria-label="4">4</button>
+                <button class="dialpad__btn" data-digit="5" aria-label="5">5</button>
+                <button class="dialpad__btn" data-digit="6" aria-label="6">6</button>
+                <!-- Row 3: 7 8 9 -->
+                <button class="dialpad__btn" data-digit="7" aria-label="7">7</button>
+                <button class="dialpad__btn" data-digit="8" aria-label="8">8</button>
+                <button class="dialpad__btn" data-digit="9" aria-label="9">9</button>
+                <!-- Row 4: Clear  0  Delete -->
+                <button class="dialpad__btn dialpad__btn--action" id="clearBtn" aria-label="Clear all">CLR</button>
+                <button class="dialpad__btn" data-digit="0" aria-label="0">0</button>
+                <button class="dialpad__btn dialpad__btn--action" id="deleteBtn"
+                    aria-label="Delete last digit">⌫</button>
+            </div>
+
+            <!-- Hint -->
+            <p class="lock__hint">💗 Hint: हमारा favourite number क्रम में 💗</p>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+       SURPRISE CONTENT — Hidden until PIN unlocked 🔓
+  ═══════════════════════════════════════════════ -->
+    <div id="surpriseContent" class="surprise-content surprise-content--hidden">
+
+        <!-- ═══════════════════════════════════════════════
+       SECTION 2 — DISTANCE 💌
+  ═══════════════════════════════════════════════ -->
+        <section id="distance" class="distance section">
+            <div class="container reveal">
+                <div class="section__emoji-row">💕 🌹 💕</div>
+                <h2 class="section__title">💞 Distance Is Just a Number 💞</h2>
+                <div class="distance__divider">♥</div>
+                <p class="distance__quote">
+                    "दूरियाँ फासलों में नहीं, दिलों में होती हैं… 💗
+                    और मेरा दिल तो हमेशा तुम्हारे पास है।"
+                </p>
+                <p class="distance__body">
+                    🌙 हम मीलों दूर हैं, लेकिन मेरा प्यार हर पल तुम तक पहुँचता है —
+                    हर रात के मैसेज में, हर नींद भरी कॉल में, और हर उस पल में
+                    जब मैं आँखें बंद करके तुम्हें अपने पास महसूस करता हूँ।
+                    कोई नक्शा नाप नहीं सकता कि तुम मेरे दिल के कितने करीब हो। 💖
+                </p>
+                <div class="distance__icons">
+                    <span class="distance__icon">💌</span>
+                    <span class="distance__line"></span>
+                    <span class="distance__icon pulse">💖</span>
+                    <span class="distance__line"></span>
+                    <span class="distance__icon">💌</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════
+       SECTION 3 — PHOTO MEMORY GALLERY 📸💕
+  ═══════════════════════════════════════════════ -->
+        <section id="gallery" class="gallery section">
+            <div class="container reveal">
+                <div class="section__emoji-row">📸 💕 🥰</div>
+                <h2 class="section__title">💝 Our Precious Memories 💝</h2>
+                <p class="section__subtitle">हर तस्वीर हमारी कहानी बयां करती है ✨💗</p>
+
+                <div class="gallery__grid">
+                    <!-- Memory 1: Sunset together -->
+                    <div class="gallery__item">
+                        <div class="gallery__img-wrapper">
+                            <img src="images/memory1.png" alt="Couple watching sunset together"
+                                class="gallery__photo" />
+                            <div class="gallery__overlay">
+                                <span class="gallery__emoji-badge">🌅💕</span>
+                                <p class="gallery__caption">साथ में सूरज ढलते देखना 🌹</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Memory 2: Late night video call -->
+                    <div class="gallery__item">
+                        <div class="gallery__img-wrapper">
+                            <img src="images/memory2.png" alt="Late night video call" class="gallery__photo" />
+                            <div class="gallery__overlay">
+                                <span class="gallery__emoji-badge">🌙📱</span>
+                                <p class="gallery__caption">रात 2 बजे की वीडियो कॉल 💗</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Memory 3: Beach walk -->
+                    <div class="gallery__item">
+                        <div class="gallery__img-wrapper">
+                            <img src="images/memory3.png" alt="Couple walking on moonlit beach"
+                                class="gallery__photo" />
+                            <div class="gallery__overlay">
+                                <span class="gallery__emoji-badge">🏖️🌙</span>
+                                <p class="gallery__caption">चाँदनी रात में साथ चलना 💖</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Memory 4: Rain umbrella -->
+                    <div class="gallery__item">
+                        <div class="gallery__img-wrapper">
+                            <img src="images/memory4.png" alt="Couple sharing umbrella in rain"
+                                class="gallery__photo" />
+                            <div class="gallery__overlay">
+                                <span class="gallery__emoji-badge">🌧️☂️</span>
+                                <p class="gallery__caption">बारिश में एक छाता, दो दिल 💕</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Memory 5: Stargazing -->
+                    <div class="gallery__item">
+                        <div class="gallery__img-wrapper">
+                            <img src="images/memory5.png" alt="Couple stargazing together" class="gallery__photo" />
+                            <div class="gallery__overlay">
+                                <span class="gallery__emoji-badge">⭐💫</span>
+                                <p class="gallery__caption">तारों के नीचे सपने बुनना 🌟</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Memory 6: Garden hug -->
+                    <div class="gallery__item">
+                        <div class="gallery__img-wrapper">
+                            <img src="images/memory6.png" alt="Couple embracing in rose garden"
+                                class="gallery__photo" />
+                            <div class="gallery__overlay">
+                                <span class="gallery__emoji-badge">🌹🤗</span>
+                                <p class="gallery__caption">गुलाबों के बीच तुम्हारा साथ 💗</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════
+       SECTION 4 — LOVE LETTER (Hindi Only) 💌💖
+  ═══════════════════════════════════════════════ -->
+        <section id="letter" class="letter section">
+            <div class="container reveal">
+                <div class="section__emoji-row">💌 🌹 💖 🌹 💌</div>
+                <h2 class="section__title">💗 दिल से… तुम्हारे लिए 💗</h2>
+
+                <article class="letter__card">
+                    <div class="letter__heart-deco">💖</div>
+
+                    <p class="letter__greeting">🌹 मेरी ज़िन्दगी की सबसे ख़ूबसूरत इंसान को, 🌹</p>
+
+                    <div class="letter__shayari">
+                        <span class="shayari__icon">💕</span>
+                        <p>
+                            दूरी चाहे कितनी भी हो,<br />
+                            दिल हमेशा तुम्हारे पास ही रहता है। 💗<br />
+                            हर धड़कन में तुम्हारा नाम है,<br />
+                            हर सांस में तुम्हारा एहसास रहता है। 🌹
+                        </p>
+                    </div>
+
+                    <p class="letter__para-hindi">
+                        💌 तुम्हारा जन्मदिन है और मैं तुम्हारे पास नहीं हूँ — यही सबसे बड़ा दर्द है।
+                        काश मैं आज तुम्हारे सामने होता, तुम्हारा हाथ पकड़ कर कहता कि
+                        "तुम मेरी ज़िन्दगी हो।" 💖 पर जानती हो, इस दूरी ने एक बात सिखाई है —
+                        सच्चा प्यार कभी फासलों से कम नहीं होता। हर रात जब तुम्हारी आवाज़
+                        फ़ोन पर सुनता हूँ, तो लगता है जैसे तुम मेरे बिल्कुल पास हो। 🌙💕
+                    </p>
+
+                    <div class="letter__shayari">
+                        <span class="shayari__icon">🌙</span>
+                        <p>
+                            मीलों की दूरी हमें अलग नहीं कर सकती, 💫<br />
+                            क्योंकि मोहब्बत फासलों से नहीं डरती।<br />
+                            जब तक ये दिल धड़कता रहेगा, 💗<br />
+                            तुम्हारी यादों में मुस्कुराता रहेगा। 🌹
+                        </p>
+                    </div>
+
+                    <p class="letter__para-hindi">
+                        💖 याद है वो रातें जब हम "बस 5 मिनट और" कहते थे और सुबह हो जाती थी? 🌅
+                        वो पल मेरे लिए दुनिया की सबसे कीमती चीज़ हैं। तुम्हारी हँसी सुनकर
+                        मेरा बुरे से बुरा दिन भी अच्छा हो जाता है। तुम बस मुस्कुराती हो और
+                        मेरी पूरी दुनिया रंगीन हो जाती है। 🌈💕 तुम मेरी सुबह की पहली सोच हो
+                        और रात की आख़िरी दुआ। 🤲✨
+                    </p>
+
+                    <div class="letter__shayari">
+                        <span class="shayari__icon">✨</span>
+                        <p>
+                            तुम्हारी मुस्कान ही मेरी दुनिया है, 🌍💖<br />
+                            तुम्हारा साथ ही मेरी खुशियों की वजह है।<br />
+                            इस जन्मदिन पर बस यही दुआ है, 🤲<br />
+                            हर जनम में तू ही मेरा हमसफ़र हो। 💕🌹
+                        </p>
+                    </div>
+
+                    <p class="letter__para-hindi">
+                        🌹 मैं सपना देखता हूँ उस दिन का जब हम साथ होंगे — जब "Good night"
+                        स्क्रीन पर टाइप नहीं, तुम्हारे कान में फुसफुसाऊँगा। 💋 जब सुबह की चाय
+                        साथ में पिएँगे, बारिश में एक छाते के नीचे भीगेंगे, और शाम को
+                        एक-दूसरे के बाहों में सपने बुनेंगे। 🏡💕 हर इंतज़ार, हर आँसू,
+                        हर timezone की लड़ाई — सब इसलिए worth है क्योंकि मंज़िल तुम हो।
+                        और तुम हर इंतज़ार से ज़्यादा ख़ूबसूरत हो। 💗✨
+                    </p>
+
+                    <div class="letter__shayari">
+                        <span class="shayari__icon">💘</span>
+                        <p>
+                            ना ज़माने की परवाह, ना दूरी का डर, 🌏<br />
+                            बस तुम्हारा इंतज़ार है हर लम्हा, हर पहर।<br />
+                            तुम मिलो तो ज़िन्दगी मुकम्मल है, 💖<br />
+                            तुम्हारे बिना ये दिल बेचैन, ये जहाँ अधूरा है। 🥀💕
+                        </p>
+                    </div>
+
+                    <p class="letter__para-hindi">
+                        💐 शुक्रिया — time zones के पार प्यार करने के लिए, जब दूरी असहनीय लगी
+                        तब भी सब्र रखने के लिए, और "हम" पर भरोसा बनाए रखने के लिए। 🙏💖
+                        तुमने मुझे इतना खालिस, इतना पवित्र प्यार दिया है कि कभी-कभी सोचता हूँ
+                        कि मैंने क्या किया जो तुम जैसी जादुई इंसान मिली। ✨ तुम सिर्फ मेरी
+                        पार्टनर नहीं हो — तुम मेरी बेस्ट फ्रेंड हो, मेरी safe place हो,
+                        मेरी हमेशा वाली इंसान हो। 💗🌹💕
+                    </p>
+
+                    <div class="letter__shayari">
+                        <span class="shayari__icon">🥀</span>
+                        <p>
+                            तुम खुदा का वो तोहफ़ा हो जो सबको नहीं मिलता, 🎁💖<br />
+                            तुम वो सुकून हो जो हर दिल को नहीं मिलता।<br />
+                            मैंने माँगा था दुआओं में किसी ख़ास को, 🤲<br />
+                            तुम वो ख़ास हो जो किस्मत से मिलता। 💕✨
+                        </p>
+                    </div>
+
+                    <p class="letter__closing">
+                        💖 Happy Birthday, मेरी जान ❤️ 💖<br />
+                        <span class="letter__closing-line">एक दिन कोई दूरी नहीं होगी — बस हम होंगे 🥰💕</span><br />
+                        <span class="letter__sign">— तुम्हारा हमेशा 💗🌹</span>
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════
+       SECTION 5 — FINAL SURPRISE 💌🎉
+  ═══════════════════════════════════════════════ -->
+        <section id="finalSurprise" class="final section">
+            <div class="container reveal">
+                <div class="section__emoji-row">🎉 💝 🎂 💝 🎉</div>
+                <h2 class="section__title">💌 एक और Surprise… 💌</h2>
+                <p class="section__subtitle">अभी और भी प्यार बाक़ी है 💕🥰</p>
+
+                <button id="finalBtn" class="btn btn--secondary">
+                    Click for One More Surprise 💌🎁
+                </button>
+
+                <div id="hiddenMsg" class="final__hidden" aria-live="polite">
+                    <div class="final__msg-card">
+                        <p class="final__msg">
+                            🌹 "तुम्हारा अगला जन्मदिन तुम्हारी बाहों में मनाने का इंतज़ार नहीं हो रहा।" 💖
+                        </p>
+                        <p class="final__msg-sub">
+                            — बस थोड़ा सा और इंतज़ार… फिर हम, बस हम 🥰💕
+                        </p>
+                        <span class="final__hearts">💖 💗 💕 💘 💝 💖</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════ -->
+        <footer class="footer">
+            <p>💖 Made with all my love, only for you 💖</p>
+            <p class="footer__hearts">💕🌹💗🌹💕</p>
+        </footer>
+
+    </div><!-- /#surpriseContent -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>I Love You ❤️ — Animated Heart</title>
+    <meta name="description"
+        content="Glowing animated heart — 'I love you' text flows around a neon heart shape with sparkles and heartbeat." />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ── Radial ambient background ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 55% at 50% 52%,
+                    rgba(180, 0, 70, .18) 0%,
+                    rgba(120, 0, 50, .10) 40%,
+                    transparent 75%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── BG sparkle canvas ── */
+        #bg-cvs {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1
+        }
+
+        /* ── Main scene ── */
+        #scene {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        /* ── Name pill ── */
+        #name-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            animation: fadeUp .75s ease both;
+        }
+
+        #name-input {
+            background: rgba(255, 255, 255, .055);
+            border: 1.5px solid rgba(234, 128, 176, .7);
+            border-radius: 50px;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: .88rem;
+            padding: 8px 22px;
+            outline: none;
+            width: 190px;
+            transition: box-shadow .3s, border-color .3s;
+        }
+
+        #name-input::placeholder {
+            color: rgba(234, 128, 176, .45)
+        }
+
+        #name-input:focus {
+            border-color: #ea80b0;
+            box-shadow: 0 0 0 3px rgba(234, 128, 176, .25), 0 0 20px rgba(234, 128, 176, .5);
+        }
+
+        #name-btn {
+            background: linear-gradient(135deg, #ff6eb0, #c2185b);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: .83rem;
+            font-weight: 700;
+            padding: 9px 24px;
+            cursor: pointer;
+            box-shadow: 0 0 14px rgba(194, 24, 91, .5);
+            transition: transform .18s, box-shadow .3s;
+        }
+
+        #name-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 28px rgba(255, 80, 140, .8)
+        }
+
+        #name-btn:active {
+            transform: scale(.97)
+        }
+
+        /* ── Heart canvas wrapper ── */
+        #hw {
+            cursor: pointer;
+            /* Combined: heartbeat scale + slow 3-D perspective tilt + glow pulse */
+            animation:
+                hbeat 2.0s ease-in-out infinite,
+                tilt3d 20s linear infinite;
+            filter: drop-shadow(0 0 28px rgba(234, 128, 176, .6));
+            transition: filter .5s ease;
+            transform-style: preserve-3d;
+            perspective: 900px;
+        }
+
+        #hw.boom {
+            animation:
+                hbeat 2.0s ease-in-out infinite,
+                tilt3d 20s linear infinite,
+                boomGlow 2s ease-out forwards !important;
+        }
+
+        @keyframes boomGlow {
+            0% {
+                filter: drop-shadow(0 0 80px rgba(255, 100, 160, 1)) drop-shadow(0 0 120px rgba(200, 0, 80, .9))
+            }
+
+            100% {
+                filter: drop-shadow(0 0 28px rgba(234, 128, 176, .6))
+            }
+        }
+
+        @keyframes hbeat {
+
+            0%,
+            100% {
+                transform: scale(1.00)
+            }
+
+            12% {
+                transform: scale(1.10)
+            }
+
+            24% {
+                transform: scale(0.96)
+            }
+
+            36% {
+                transform: scale(1.07)
+            }
+
+            48% {
+                transform: scale(0.99)
+            }
+        }
+
+        @keyframes tilt3d {
+            0% {
+                transform: rotateX(7deg) rotateY(0deg)
+            }
+
+            25% {
+                transform: rotateX(2deg) rotateY(7deg)
+            }
+
+            50% {
+                transform: rotateX(-5deg) rotateY(0deg)
+            }
+
+            75% {
+                transform: rotateX(2deg) rotateY(-7deg)
+            }
+
+            100% {
+                transform: rotateX(7deg) rotateY(0deg)
+            }
+        }
+
+        /* ── Label ── */
+        #lbl {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+            color: #ffb3d1;
+            text-shadow:
+                0 0 10px #ff6eb0,
+                0 0 30px rgba(234, 128, 176, .7),
+                0 0 60px rgba(194, 24, 91, .4);
+            letter-spacing: 4px;
+            text-align: center;
+            animation: fadeUp .9s .2s ease both, floatY 3.8s 1s ease-in-out infinite;
+        }
+
+        #hint {
+            font-size: .67rem;
+            color: rgba(234, 128, 176, .38);
+            letter-spacing: 1.2px;
+            text-align: center;
+            animation: fadeUp 1s .45s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes floatY {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-9px)
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="bg-cvs"></canvas>
+
+    <div id="scene">
+        <form id="name-form" onsubmit="applyName(event)">
+            <input id="name-input" type="text" maxlength="20" placeholder="Enter your name… 💌" autocomplete="off" />
+            <button id="name-btn" type="submit">💖 Go</button>
+        </form>
+
+        <div id="hw">
+            <canvas id="hc"></canvas>
+        </div>
+
+        <div id="lbl">I Love You 💕</div>
+        <div id="hint">💓 Click the heart for a glow burst &nbsp;|&nbsp; Type a name above 💌</div>
+    </div>
+
+    <script>
+        /* ════════════════════════════════════════════════════════
+           CONFIGURATION
+        ════════════════════════════════════════════════════════ */
+        const PINK = '#ea80b0';
+        const PINK_LIGHT = '#ffb3d1';
+        const PINK_HOT = '#ff6eb0';
+
+        // Layers: [radiusFactor, fontSize(px@500), speed(frac/s), dir, alpha, phaseOffset]
+        const LAYERS = [
+            { rf: 0.97, fs: 19, spd: 0.055, dir: 1, al: 1.00, ph: 0.00 },   // outermost – large clear text
+            { rf: 0.80, fs: 16, spd: 0.042, dir: -1, al: 0.88, ph: 0.33 },   // second ring – reverse
+            { rf: 0.63, fs: 13, spd: 0.032, dir: 1, al: 0.70, ph: 0.66 },   // third ring
+        ];
+
+        const SAMPLES = 4000;  // arc-table resolution
+        const PHRASE_SEP = '  ♥  ';  // separator between repeated phrases
+
+        /* ════════════════════════════════════════════════════════
+           HEART MATH
+        ════════════════════════════════════════════════════════ */
+        // Parametric heart, normalised so max extent ≈ 1
+        function hXY(t) {
+            const s = Math.sin(t);
+            const x = 16 * s * s * s;
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            return { x: x / 16.5, y: y / 14.5 };
+        }
+
+        /* Build cumulative arc-length table for a given pixel-radius */
+        function buildArc(radius, cx, cy) {
+            const tbl = [];
+            let arc = 0, prev = null;
+            for (let i = 0; i <= SAMPLES; i++) {
+                const t = (i / SAMPLES) * Math.PI * 2;
+                const r = hXY(t);
+                const x = cx + r.x * radius, y = cy + r.y * radius;
+                if (prev) arc += Math.hypot(x - prev.x, y - prev.y);
+                tbl.push({ t, x, y, arc });
+                prev = { x, y };
+            }
+            return tbl;
+        }
+
+        /* Query arc table: fraction → {x, y, angle} */
+        function arcQuery(tbl, frac) {
+            const total = tbl[tbl.length - 1].arc;
+            const target = ((frac % 1) + 1) % 1 * total;
+            let lo = 0, hi = tbl.length - 1;
+            while (lo < hi - 1) { const m = (lo + hi) >> 1; if (tbl[m].arc < target) lo = m; else hi = m; }
+            const a = tbl[lo], b = tbl[hi];
+            const r = (b.arc - a.arc) < 1e-9 ? 0 : (target - a.arc) / (b.arc - a.arc);
+            const x = a.x + (b.x - a.x) * r;
+            const y = a.y + (b.y - a.y) * r;
+            // tangent from table neighbour
+            const nx = tbl[Math.min(hi + 1, tbl.length - 1)];
+            const angle = Math.atan2(nx.y - tbl[lo].y, nx.x - tbl[lo].x);
+            return { x, y, angle };
+        }
+
+        /* ════════════════════════════════════════════════════════
+           CANVAS SETUP
+        ════════════════════════════════════════════════════════ */
+        const hc = document.getElementById('hc');
+        const hctx = hc.getContext('2d');
+        const bgCvs = document.getElementById('bg-cvs');
+        const bgCtx = bgCvs.getContext('2d');
+
+        let SIZE = 0, CX = 0, CY = 0;
+        let arcTables = [];  // one per layer, rebuilt on resize
+        let loveName = '';
+        let clickBoom = false, boomTimerID = null;
+
+        function resize() {
+            const vw = window.innerWidth, vh = window.innerHeight;
+            SIZE = Math.floor(Math.min(vw * 0.90, vh * 0.62, 520));
+            hc.width = hc.height = SIZE;
+            CX = CY = SIZE / 2;
+            rebuildArcs();
+            // bg canvas
+            bgCvs.width = window.innerWidth;
+            bgCvs.height = window.innerHeight;
+        }
+
+        function rebuildArcs() {
+            arcTables = LAYERS.map(l => buildArc(SIZE * 0.455 * l.rf, CX, CY));
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+
+        /* ════════════════════════════════════════════════════════
+           TEXT DRAWING – clear, per-char, arc-tangent rotation
+        ════════════════════════════════════════════════════════ */
+        function getPhrase() {
+            return loveName ? `I love you ${loveName}` : 'I love you';
+        }
+
+        function drawTextRing(layerIdx, frac) {
+            const layer = LAYERS[layerIdx];
+            const tbl = arcTables[layerIdx];
+            const total = tbl[tbl.length - 1].arc;
+            const scale = SIZE / 500;
+            const fSize = Math.max(9, layer.fs * scale);
+
+            hctx.save();
+            // Font: Dancing Script bold for beautiful cursive clarity
+            hctx.font = `700 ${fSize}px 'Dancing Script',cursive`;
+            hctx.textBaseline = 'middle';
+            hctx.textAlign = 'left';
+
+            const phrase = getPhrase() + PHRASE_SEP;
+            const phraseW = measurePhrase(hctx, phrase);
+
+            // How many times does phrase fit around the ring?
+            // We always tile the full ring regardless
+            const step = phraseW / total;   // fraction per one phrase
+            const al = layer.al;
+            const dir = layer.dir;
+
+            // Walk the full path drawing text
+            // start at animated offset
+            let f = ((frac * dir) % 1 + 1) % 1;
+            const startF = f;
+            let drawn = 0;
+
+            // We need to draw enough to fill the ring: ceil(1/step)+1 repetitions
+            const reps = Math.ceil(1 / step) + 2;
+
+            for (let rep = 0; rep < reps; rep++) {
+                for (let ci = 0; ci < phrase.length; ci++) {
+                    const ch = phrase[ci];
+                    const cw = hctx.measureText(ch).width;
+                    const pos = arcQuery(tbl, f + cw / (2 * total));
+
+                    hctx.save();
+                    hctx.translate(pos.x, pos.y);
+                    hctx.rotate(pos.angle);
+
+                    // ── LAYER 1: outer bloom glow ──
+                    hctx.shadowColor = `rgba(255,80,140,${al * 0.7})`;
+                    hctx.shadowBlur = clickBoom ? 36 : 18;
+                    hctx.fillStyle = `rgba(255,100,160,${al * 0.4})`;
+                    hctx.fillText(ch, 0, 0);
+
+                    // ── LAYER 2: inner glow ──
+                    hctx.shadowColor = `rgba(234,128,176,${al})`;
+                    hctx.shadowBlur = clickBoom ? 20 : 9;
+                    hctx.fillStyle = `rgba(234,128,176,${al})`;
+                    hctx.fillText(ch, 0, 0);
+
+                    // ── LAYER 3: crisp white-pink core ──
+                    hctx.shadowBlur = 0;
+                    hctx.fillStyle = `rgba(255,210,230,${al * 0.9})`;
+                    hctx.fillText(ch, 0, 0);
+
+                    hctx.restore();
+
+                    f += cw / total;
+                    drawn++;
+                }
+                // If we've wrapped > 1 full loop, stop
+                if (((f - startF) % 1 + 1) % 1 < 1e-3 && rep > 0) break;
+            }
+
+            hctx.restore();
+        }
+
+        // Measure a string accurately
+        function measurePhrase(ctx, str) {
+            let w = 0;
+            for (const ch of str) w += ctx.measureText(ch).width;
+            return w;
+        }
+
+        /* ════════════════════════════════════════════════════════
+           ANIMATION LOOP
+        ════════════════════════════════════════════════════════ */
+        let t0 = null;
+
+        function frame(ts) {
+            if (!t0) t0 = ts;
+            const elapsed = (ts - t0) / 1000;
+
+            hctx.clearRect(0, 0, SIZE, SIZE);
+
+            // Draw layers back-to-front (outermost first so inner layers render on top)
+            for (let i = LAYERS.length - 1; i >= 0; i--) {
+                const l = LAYERS[i];
+                const frac = (elapsed * l.spd + l.ph) % 1;
+                drawTextRing(i, frac);
+            }
+
+            requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+
+        /* ════════════════════════════════════════════════════════
+           CLICK BOOM
+        ════════════════════════════════════════════════════════ */
+        document.getElementById('hw').addEventListener('click', () => {
+            clickBoom = true;
+            const hw = document.getElementById('hw');
+            hw.classList.remove('boom');
+            void hw.offsetWidth;   // force reflow to restart animation
+            hw.classList.add('boom');
+            burstParticles(window.innerWidth / 2, window.innerHeight / 2, 55);
+            clearTimeout(boomTimerID);
+            boomTimerID = setTimeout(() => { clickBoom = false; hw.classList.remove('boom'); }, 2200);
+        });
+
+        /* ════════════════════════════════════════════════════════
+           NAME INPUT
+        ════════════════════════════════════════════════════════ */
+        function applyName(e) {
+            if (e) e.preventDefault();
+            loveName = document.getElementById('name-input').value.trim();
+            document.getElementById('lbl').textContent = loveName
+                ? `I Love You, ${loveName} 💕`
+                : 'I Love You 💕';
+            burstParticles(window.innerWidth / 2, window.innerHeight / 2, 32);
+        }
+
+        /* ════════════════════════════════════════════════════════
+           SPARKLE PARTICLES
+        ════════════════════════════════════════════════════════ */
+        let BW = 0, BH = 0;
+        function resizeBg() { BW = bgCvs.width = window.innerWidth; BH = bgCvs.height = window.innerHeight; }
+        resizeBg();
+
+        class Spark {
+            constructor(x, y, burst) {
+                this.burst = !!burst;
+                this.x = x ?? Math.random() * BW;
+                this.y = y ?? Math.random() * BH;
+                this.r = burst ? Math.random() * 4 + 1.5 : Math.random() * 1.8 + 0.4;
+                const angle = Math.random() * Math.PI * 2;
+                const spd = burst ? Math.random() * 6 + 2 : Math.random() * 0.6 + 0.1;
+                this.vx = Math.cos(angle) * spd;
+                this.vy = Math.sin(angle) * spd;
+                this.al = burst ? 1 : Math.random() * 0.8 + 0.2;
+                this.dec = burst ? Math.random() * 0.022 + 0.01 : Math.random() * 0.003 + 0.001;
+                this.hue = Math.random() * 50 - 25;   // vary around pink-red
+                this.twinkle = Math.random() * Math.PI * 2;
+                this.twinkleSpd = Math.random() * 3 + 1;
+            }
+            step(dt) {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.burst) { this.vy += 0.06; this.vx *= 0.98; }
+                else { this.vy -= 0.012; }
+                this.al -= this.dec;
+                this.twinkle += this.twinkleSpd * dt;
+            }
+            draw(now) {
+                const flicker = (this.burst ? 1 : (0.7 + 0.3 * Math.sin(this.twinkle)));
+                const a = Math.max(0, this.al) * flicker;
+                if (a <= 0) return;
+                bgCtx.save();
+                bgCtx.globalAlpha = a;
+                bgCtx.beginPath();
+                bgCtx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                bgCtx.fillStyle = `hsl(${330 + this.hue},100%,82%)`;
+                bgCtx.shadowColor = `hsl(${330 + this.hue},100%,75%)`;
+                bgCtx.shadowBlur = this.r * (this.burst ? 8 : 6);
+                bgCtx.fill();
+                bgCtx.restore();
+            }
+            dead() { return this.al <= 0; }
+        }
+
+        let sparks = [];
+        for (let i = 0; i < 80; i++) sparks.push(new Spark());
+        setInterval(() => { if (sparks.length < 130) sparks.push(new Spark()); }, 100);
+
+        function burstParticles(x, y, n) {
+            for (let i = 0; i < n; i++) sparks.push(new Spark(x, y, true));
+        }
+
+        let prevTs = null;
+        function sparkLoop(ts) {
+            if (!prevTs) prevTs = ts;
+            const dt = (ts - prevTs) / 1000;
+            prevTs = ts;
+            bgCtx.clearRect(0, 0, BW, BH);
+            sparks = sparks.filter(s => !s.dead());
+            sparks.forEach(s => { s.step(dt); s.draw(ts); });
+            requestAnimationFrame(sparkLoop);
+        }
+        sparkLoop(0);
+
+        /* ════════════════════════════════════════════════════════
+           ORBIT HEARTS — tiny ♥ icons orbiting the main heart
+        ════════════════════════════════════════════════════════ */
+        // We draw these on the heart canvas after text
+        const ORBITS = [
+            { angle: 0, spd: 0.7, r: 0.52, size: 14, al: 0.85 },
+            { angle: Math.PI, spd: 0.55, r: 0.54, size: 11, al: 0.70 },
+            { angle: 1.5, spd: 0.90, r: 0.50, size: 9, al: 0.60 },
+        ];
+
+        (function orbitLoop() {
+            requestAnimationFrame(orbitLoop);
+            const now = performance.now() / 1000;
+            // drawn on top by piggybacking the same canvas – clear is already done in frame()
+            // We use setTimeout so it runs after the main frame
+        })();
+
+        // Actually integrate orbits into the main frame – done by extending frame()
+        const _origFrame = frame;
+        // Override is not needed – let's just add orbit drawing inside the rAF chain
+        // by adding a second rAF listener that draws after the main one each tick
+        let orbitPhase = 0;
+        (function orbitDraw(ts) {
+            requestAnimationFrame(orbitDraw);
+            const t = ts / 1000;
+            ORBITS.forEach(o => {
+                const a = o.angle + t * o.spd;
+                const hR = hXY(a);
+                // Map normalised heart coord to canvas
+                const baseR = SIZE * 0.455 * 0.97;
+                const x = CX + hR.x * baseR * (o.r / 0.97);
+                const y = CY + hR.y * baseR * (o.r / 0.97);
+                const sz = o.size * (SIZE / 500);
+                if (sz < 4) return;
+                hctx.save();
+                hctx.globalAlpha = o.al;
+                hctx.font = `${sz}px serif`;
+                hctx.textBaseline = 'middle';
+                hctx.textAlign = 'center';
+                hctx.shadowColor = 'rgba(255,80,140,0.9)';
+                hctx.shadowBlur = sz * 1.8;
+                hctx.fillText('♥', x, y);
+                hctx.restore();
+            });
+        })(0);
+    </script>
+</body>
+
+</html>

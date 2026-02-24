@@ -1,0 +1,652 @@
+/* ═══════════════════════════════════════════════════════════
+   HOLI FESTIVAL – VIDEO SECTION STYLES
+   video-section.css
+═══════════════════════════════════════════════════════════ */
+
+/* ── SECTION BASE ─────────────────────────────────────────── */
+#section-video {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 30% 20%, #1a0035 0%, #0d001a 40%, #000510 100%);
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s ease;
+    z-index: 10;
+}
+
+#section-video.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Canvas for particle bg */
+#video-particle-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── AMBIENT ORB GLOWS ─────────────────────────────────────── */
+.vid-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    animation: orbDrift 8s ease-in-out infinite alternate;
+    z-index: 1;
+}
+
+.vorb1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 60, 172, 0.35) 0%, transparent 70%);
+    top: -100px;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.vorb2 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(0, 201, 255, 0.3) 0%, transparent 70%);
+    bottom: -80px;
+    right: -80px;
+    animation-delay: -3s;
+}
+
+.vorb3 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(247, 183, 49, 0.25) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -5s;
+    animation-duration: 10s;
+}
+
+@keyframes orbDrift {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(30px, 20px) scale(1.1);
+    }
+}
+
+.vorb3 {
+    animation-name: orbDriftCenter;
+}
+
+@keyframes orbDriftCenter {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    100% {
+        transform: translate(calc(-50% + 20px), calc(-50% + 15px)) scale(1.08);
+    }
+}
+
+/* ── FLOATING SMOKE RINGS ─────────────────────────────────── */
+.vid-smoke {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+    animation: smokeFloat 6s ease-in-out infinite;
+}
+
+.vs1 {
+    width: 120px;
+    height: 120px;
+    border-color: rgba(255, 60, 172, 0.5);
+    left: 5%;
+    top: 20%;
+    animation-delay: 0s;
+    filter: blur(1px);
+}
+
+.vs2 {
+    width: 90px;
+    height: 90px;
+    border-color: rgba(0, 201, 255, 0.5);
+    right: 8%;
+    top: 35%;
+    animation-delay: -1.5s;
+    filter: blur(1.5px);
+}
+
+.vs3 {
+    width: 150px;
+    height: 150px;
+    border-color: rgba(38, 222, 129, 0.4);
+    left: 12%;
+    bottom: 20%;
+    animation-delay: -3s;
+    filter: blur(1px);
+}
+
+.vs4 {
+    width: 80px;
+    height: 80px;
+    border-color: rgba(247, 183, 49, 0.55);
+    right: 12%;
+    bottom: 25%;
+    animation-delay: -2s;
+    filter: blur(0.5px);
+}
+
+.vs5 {
+    width: 200px;
+    height: 200px;
+    border-color: rgba(139, 47, 201, 0.3);
+    left: -40px;
+    top: 40%;
+    animation-delay: -4s;
+    filter: blur(2px);
+}
+
+.vs6 {
+    width: 110px;
+    height: 110px;
+    border-color: rgba(255, 91, 91, 0.4);
+    right: -20px;
+    top: 15%;
+    animation-delay: -0.8s;
+    filter: blur(1px);
+}
+
+@keyframes smokeFloat {
+    0% {
+        opacity: 0;
+        transform: scale(0.6) translateY(0px);
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    60% {
+        opacity: 0.5;
+        transform: scale(1.25) translateY(-30px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.6) translateY(-60px);
+    }
+}
+
+/* ── VIDEO WRAPPER ────────────────────────────────────────── */
+.video-wrapper {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 760px;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+/* ── VIDEO HEADER ─────────────────────────────────────────── */
+.video-header {
+    text-align: center;
+    animation: fadeSlideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes fadeSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.vid-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #FF3CAC, #F7B731);
+    color: white;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    padding: 4px 16px;
+    border-radius: 100px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(255, 60, 172, 0.45);
+    animation: badgePulse 2.5s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 15px rgba(255, 60, 172, 0.45);
+    }
+
+    50% {
+        box-shadow: 0 4px 30px rgba(255, 60, 172, 0.75), 0 0 50px rgba(247, 183, 49, 0.3);
+    }
+}
+
+.vid-greeting-text {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: clamp(1.1rem, 3vw, 1.55rem);
+    color: #fff;
+    margin: 0;
+    line-height: 1.4;
+    text-shadow: 0 2px 20px rgba(255, 60, 172, 0.5);
+}
+
+.vid-name-span {
+    background: linear-gradient(90deg, #FF3CAC, #F7B731, #00C9FF, #26de81);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: nameGradientShift 3s ease infinite;
+    font-weight: 900;
+}
+
+@keyframes nameGradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ── OUTER GLOW BOX ───────────────────────────────────────── */
+.vid-outer-glow {
+    width: 100%;
+    max-width: 720px;
+    border-radius: 24px;
+    padding: 4px;
+    background: linear-gradient(135deg, #FF3CAC, #F7B731, #00C9FF, #26de81, #8B2FC9, #FF3CAC);
+    background-size: 400% 400%;
+    animation: glowBorderRotate 4s linear infinite, vidEntrance 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    box-shadow:
+        0 0 40px rgba(255, 60, 172, 0.55),
+        0 0 80px rgba(0, 201, 255, 0.3),
+        0 0 120px rgba(247, 183, 49, 0.2);
+}
+
+@keyframes glowBorderRotate {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes vidEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.88) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ── VIDEO CONTAINER ──────────────────────────────────────── */
+.vid-container {
+    position: relative;
+    width: 100%;
+    border-radius: 21px;
+    overflow: hidden;
+    background: #0a000f;
+    line-height: 0;
+}
+
+/* ── FLOATING WISPS AROUND VIDEO ─────────────────────────── */
+.vid-wisp {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    filter: blur(18px);
+    animation: wispFloat 5s ease-in-out infinite;
+}
+
+.wisp1 {
+    width: 100px;
+    height: 40px;
+    background: rgba(255, 60, 172, 0.45);
+    top: -10px;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.wisp2 {
+    width: 80px;
+    height: 35px;
+    background: rgba(0, 201, 255, 0.4);
+    bottom: -10px;
+    right: 15%;
+    animation-delay: -2s;
+}
+
+.wisp3 {
+    width: 60px;
+    height: 30px;
+    background: rgba(247, 183, 49, 0.45);
+    top: 20%;
+    left: -10px;
+    animation-delay: -1s;
+    transform: rotate(90deg);
+}
+
+.wisp4 {
+    width: 70px;
+    height: 30px;
+    background: rgba(38, 222, 129, 0.4);
+    bottom: 20%;
+    right: -10px;
+    animation-delay: -3s;
+    transform: rotate(90deg);
+}
+
+@keyframes wispFloat {
+    0% {
+        opacity: 0;
+        transform: scaleX(0.5) translateY(0);
+    }
+
+    30% {
+        opacity: 0.9;
+    }
+
+    70% {
+        opacity: 0.6;
+        transform: scaleX(1.2) translateY(-15px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scaleX(0.8) translateY(-25px);
+    }
+}
+
+.wisp3,
+.wisp4 {
+    animation-name: wispFloatSide;
+}
+
+@keyframes wispFloatSide {
+    0% {
+        opacity: 0;
+        transform: rotate(90deg) scaleX(0.5) translateY(0);
+    }
+
+    30% {
+        opacity: 0.9;
+    }
+
+    70% {
+        opacity: 0.6;
+        transform: rotate(90deg) scaleX(1.15) translateY(-15px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: rotate(90deg) scaleX(0.8) translateY(-25px);
+    }
+}
+
+/* ── VIDEO ELEMENT ────────────────────────────────────────── */
+.holi-video {
+    width: 100%;
+    display: block;
+    border-radius: 0;
+    outline: none;
+}
+
+/* ── SOUND OVERLAY ────────────────────────────────────────── */
+.sound-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.4) 100%);
+    z-index: 20;
+    transition: opacity 0.4s ease;
+    backdrop-filter: blur(2px);
+}
+
+.sound-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sound-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, rgba(255, 60, 172, 0.9), rgba(247, 183, 49, 0.85));
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    padding: 14px 30px;
+    cursor: pointer;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.02em;
+    box-shadow:
+        0 8px 32px rgba(255, 60, 172, 0.55),
+        0 0 0 0 rgba(247, 183, 49, 0.4);
+    animation: soundBtnPulse 2s ease-in-out infinite;
+    transition: transform 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+.sound-btn:hover {
+    transform: scale(1.07);
+    box-shadow:
+        0 12px 40px rgba(255, 60, 172, 0.7),
+        0 0 60px rgba(247, 183, 49, 0.4);
+}
+
+.sound-btn:active {
+    transform: scale(0.97);
+}
+
+@keyframes soundBtnPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 8px 32px rgba(255, 60, 172, 0.55), 0 0 0 0 rgba(255, 60, 172, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 8px 32px rgba(255, 60, 172, 0.55), 0 0 0 16px rgba(255, 60, 172, 0);
+    }
+}
+
+.sound-icon {
+    font-size: 1.5rem;
+    animation: iconBounce 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes iconBounce {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.2);
+    }
+}
+
+.sound-label {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* ── SKIP BUTTON ──────────────────────────────────────────── */
+.skip-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 5px 14px;
+    cursor: pointer;
+    z-index: 25;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    animation: skipReveal 0.5s 3s ease forwards;
+}
+
+@keyframes skipReveal {
+    to {
+        opacity: 1;
+        pointer-events: all;
+    }
+}
+
+.skip-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* ── PROGRESS BAR ─────────────────────────────────────────── */
+.vid-progress-wrap {
+    width: 100%;
+    max-width: 720px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 100px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.vid-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #FF3CAC, #F7B731, #00C9FF, #26de81);
+    background-size: 300% 100%;
+    animation: progressGlow 2s linear infinite;
+    border-radius: 100px;
+    transition: width 0.3s linear;
+}
+
+@keyframes progressGlow {
+    0% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 8px rgba(255, 60, 172, 0.6);
+    }
+
+    50% {
+        background-position: 100% 50%;
+        box-shadow: 0 0 8px rgba(0, 201, 255, 0.6);
+    }
+
+    100% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 8px rgba(38, 222, 129, 0.6);
+    }
+}
+
+/* ── HINT TEXT ────────────────────────────────────────────── */
+.vid-hint {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-align: center;
+    margin: 0;
+    letter-spacing: 0.03em;
+    animation: hintFade 2s ease 1.5s both;
+}
+
+@keyframes hintFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media (max-width: 520px) {
+    .vid-greeting-text {
+        font-size: 1rem;
+    }
+
+    .sound-btn {
+        font-size: 0.9rem;
+        padding: 12px 22px;
+        gap: 8px;
+    }
+
+    .vid-badge {
+        font-size: 0.7rem;
+    }
+
+    .vs1,
+    .vs2,
+    .vs3,
+    .vs4,
+    .vs5,
+    .vs6 {
+        display: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .sound-btn {
+        font-size: 0.8rem;
+        padding: 10px 18px;
+    }
+
+    .vid-greeting-text {
+        font-size: 0.9rem;
+    }
+}

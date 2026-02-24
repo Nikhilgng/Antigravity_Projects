@@ -1,0 +1,1195 @@
+/* ============================================================
+   BIRTHDAY SURPRISE — STYLE.CSS
+   Theme: Romantic Pink Love — warm, passionate, heartfelt
+   ============================================================ */
+
+/* ── CSS Custom Properties ─────────────────────────────────── */
+:root {
+  /* 💖 Pink Love Palette */
+  --bg-deep: #1a0a14;
+  --bg-mid: #2a0f20;
+  --bg-card: #2e1225;
+  --pink: #ff4d6d;
+  --pink-hot: #ff2d55;
+  --pink-light: #ff85a1;
+  --blush: #ffc2d1;
+  --rose: #fbb1bd;
+  --cream: #fff0f3;
+  --white: #ffffff;
+  --white-soft: rgba(255, 255, 255, 0.85);
+  --pink-glow: rgba(255, 77, 109, 0.45);
+  --rose-glow: rgba(255, 194, 209, 0.25);
+
+  /* typography */
+  --ff-heading: 'Playfair Display', Georgia, serif;
+  --ff-body: 'Poppins', 'Segoe UI', sans-serif;
+
+  /* spacing */
+  --section-py: clamp(4rem, 10vw, 8rem);
+
+  /* transitions */
+  --ease-out: cubic-bezier(.25, .46, .45, .94);
+}
+
+/* ── Reset & Base ──────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--ff-body);
+  font-weight: 300;
+  color: var(--white);
+  background: var(--bg-deep);
+  overflow-x: hidden;
+  line-height: 1.75;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Utility ───────────────────────────────────────────────── */
+.container {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section {
+  padding: var(--section-py) 0;
+  position: relative;
+}
+
+.section__emoji-row {
+  text-align: center;
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.3em;
+  animation: heartPulse 2s ease-in-out infinite;
+}
+
+.section__title {
+  font-family: var(--ff-heading);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  text-align: center;
+  margin-bottom: 0.5em;
+  background: linear-gradient(135deg, var(--pink-hot), var(--blush), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section__subtitle {
+  text-align: center;
+  color: var(--blush);
+  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+  margin-bottom: 2.5rem;
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.btn {
+  display: inline-block;
+  font-family: var(--ff-body);
+  font-weight: 500;
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  border: none;
+  border-radius: 60px;
+  padding: 0.9em 2.4em;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out),
+    background 0.35s;
+  position: relative;
+  z-index: 2;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--pink-hot), #d63384, var(--pink));
+  color: var(--white);
+  box-shadow: 0 6px 35px var(--pink-glow),
+    0 0 60px rgba(255, 45, 85, 0.15);
+  animation: btnGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes btnGlow {
+  0% {
+    box-shadow: 0 6px 35px var(--pink-glow);
+  }
+
+  100% {
+    box-shadow: 0 10px 55px rgba(255, 45, 85, 0.55), 0 0 80px rgba(255, 77, 109, 0.2);
+  }
+}
+
+.btn--primary:hover {
+  box-shadow: 0 10px 50px rgba(255, 45, 85, 0.65);
+  transform: translateY(-3px) scale(1.03);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--blush);
+  border: 2px solid var(--pink);
+  text-shadow: 0 0 10px rgba(255, 77, 109, 0.3);
+}
+
+.btn--secondary:hover {
+  background: linear-gradient(135deg, var(--pink-hot), var(--pink));
+  color: var(--white);
+  border-color: var(--pink-hot);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 40px rgba(255, 45, 85, 0.4);
+}
+
+/* ── Confetti Canvas ───────────────────────────────────────── */
+#confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ============================================================
+   SECTION 1 — HERO  💖
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(255, 45, 85, .18) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(255, 77, 109, .1) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 70%, rgba(214, 51, 132, .1) 0%, transparent 50%),
+    linear-gradient(180deg, #12060d 0%, var(--bg-deep) 50%, var(--bg-mid) 100%);
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, .5) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding: 2rem 1rem;
+}
+
+.hero__hearts-ring {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  letter-spacing: 0.5em;
+  margin-bottom: 1.5rem;
+  animation: heartPulse 2s ease-in-out infinite;
+}
+
+.hero__tagline {
+  font-size: clamp(0.95rem, 2.8vw, 1.2rem);
+  color: var(--blush);
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 20px rgba(255, 194, 209, .3);
+}
+
+.hero__title {
+  font-family: var(--ff-heading);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  line-height: 1.2;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 0 30px rgba(255, 45, 85, .2);
+}
+
+.hero__title .highlight {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--pink-hot), var(--blush), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: glowPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  0% {
+    filter: drop-shadow(0 0 8px rgba(255, 45, 85, .4));
+  }
+
+  100% {
+    filter: drop-shadow(0 0 25px rgba(255, 45, 85, .8));
+  }
+}
+
+.hero__sub {
+  font-size: clamp(0.95rem, 2.6vw, 1.15rem);
+  color: var(--rose);
+  margin-bottom: 2.2rem;
+  font-style: italic;
+}
+
+.hero__hint {
+  font-size: clamp(0.78rem, 2vw, 0.92rem);
+  color: rgba(255, 194, 209, 0.5);
+  margin-top: 1rem;
+  letter-spacing: 0.06em;
+}
+
+/* scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-size: 1.2rem;
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(15px);
+    opacity: 0.4;
+  }
+}
+
+/* ── Floating hearts / stars (generated via JS) ──────────── */
+.float-particle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6) rotate(0deg);
+  }
+
+  10% {
+    opacity: 0.85;
+  }
+
+  90% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-110vh) scale(1.1) rotate(45deg);
+  }
+}
+
+/* ============================================================
+   SECTION 2 — DISTANCE  💌
+   ============================================================ */
+.distance {
+  background:
+    radial-gradient(ellipse at 30% 70%, rgba(255, 45, 85, .1) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 30%, rgba(255, 194, 209, .06) 0%, transparent 50%),
+    var(--bg-deep);
+  text-align: center;
+}
+
+.distance__divider {
+  font-size: 1.2rem;
+  color: var(--pink);
+  margin: 0 auto 2rem;
+  letter-spacing: 0.4em;
+  text-shadow: 0 0 12px var(--pink-glow);
+}
+
+.distance__quote {
+  font-family: var(--ff-heading);
+  font-style: italic;
+  font-size: clamp(1.15rem, 3.5vw, 1.6rem);
+  color: var(--blush);
+  margin-bottom: 1.5rem;
+  line-height: 1.7;
+  text-shadow: 0 0 15px rgba(255, 194, 209, .15);
+}
+
+.distance__body {
+  max-width: 650px;
+  margin: 0 auto 2.5rem;
+  font-size: clamp(0.92rem, 2.3vw, 1.05rem);
+  color: var(--white-soft);
+  line-height: 1.9;
+}
+
+.distance__icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1.6rem;
+}
+
+.distance__line {
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--pink), transparent);
+  box-shadow: 0 0 8px var(--pink-glow);
+}
+
+.pulse {
+  animation: heartPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+/* ============================================================
+   SECTION 3 — PHOTO GALLERY  📸💕
+   ============================================================ */
+.gallery {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 45, 85, .06) 0%, transparent 60%),
+    var(--bg-mid);
+}
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery__item {
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s;
+}
+
+.gallery__item:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 16px 50px rgba(255, 45, 85, .3),
+    0 0 30px rgba(255, 77, 109, .15);
+}
+
+.gallery__img-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 2px solid rgba(255, 77, 109, .2);
+}
+
+.gallery__photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--ease-out),
+    filter 0.5s;
+}
+
+.gallery__item:hover .gallery__photo {
+  transform: scale(1.08);
+  filter: brightness(0.7);
+}
+
+.gallery__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+  background: linear-gradient(180deg, rgba(26, 10, 20, .3) 0%, rgba(26, 10, 20, .85) 100%);
+  padding: 1rem;
+}
+
+.gallery__item:hover .gallery__overlay {
+  opacity: 1;
+}
+
+.gallery__emoji-badge {
+  font-size: 2.2rem;
+  margin-bottom: 0.6rem;
+  filter: drop-shadow(0 0 10px var(--pink-glow));
+}
+
+.gallery__caption {
+  font-size: clamp(0.85rem, 2.2vw, 1rem);
+  color: var(--blush);
+  font-weight: 400;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(0, 0, 0, .5);
+}
+
+/* ============================================================
+   SECTION 4 — LOVE LETTER  💌💖
+   ============================================================ */
+.letter {
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 45, 85, .1) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(255, 194, 209, .06) 0%, transparent 50%),
+    var(--bg-deep);
+}
+
+.letter__card {
+  background:
+    linear-gradient(160deg, rgba(46, 18, 37, .9), rgba(26, 10, 20, .95));
+  border: 1px solid rgba(255, 77, 109, .2);
+  border-radius: 24px;
+  padding: clamp(2rem, 6vw, 3.5rem);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, .4),
+    0 0 50px rgba(255, 45, 85, .08),
+    inset 0 1px 0 rgba(255, 194, 209, .08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* decorative floating heart */
+.letter__heart-deco {
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  font-size: 3rem;
+  opacity: 0.15;
+  animation: heartFloat 4s ease-in-out infinite;
+}
+
+@keyframes heartFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(8deg);
+  }
+}
+
+/* decorative corner glow */
+.letter__card::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(255, 45, 85, .2), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.letter__card::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  left: -60px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(255, 194, 209, .1), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.letter__greeting {
+  font-family: var(--ff-heading);
+  font-style: italic;
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  color: var(--blush);
+  margin-bottom: 1.8rem;
+  text-align: center;
+  text-shadow: 0 0 15px rgba(255, 194, 209, .2);
+}
+
+.letter__para-hindi {
+  font-size: clamp(0.92rem, 2.3vw, 1.05rem);
+  color: var(--white-soft);
+  margin-bottom: 1.6rem;
+  line-height: 2;
+  text-align: justify;
+}
+
+/* Shayari blocks */
+.letter__shayari {
+  margin: 2rem 0;
+  padding: 1.5rem 2rem;
+  border-left: 3px solid var(--pink);
+  background:
+    linear-gradient(135deg, rgba(255, 45, 85, .08), rgba(255, 194, 209, .04));
+  border-radius: 0 16px 16px 0;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(255, 45, 85, .06);
+}
+
+.shayari__icon {
+  position: absolute;
+  top: -12px;
+  right: 16px;
+  font-size: 1.4rem;
+  animation: heartPulse 2s ease-in-out infinite;
+}
+
+.letter__shayari p {
+  font-family: var(--ff-heading);
+  font-style: italic;
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  color: var(--blush);
+  line-height: 2.2;
+  text-shadow: 0 0 10px rgba(255, 194, 209, .1);
+}
+
+.letter__closing {
+  font-family: var(--ff-heading);
+  font-size: clamp(1.1rem, 3vw, 1.35rem);
+  color: var(--white);
+  text-align: center;
+  margin-top: 2.5rem;
+  line-height: 2.2;
+  text-shadow: 0 0 15px rgba(255, 45, 85, .2);
+}
+
+.letter__closing-line {
+  display: inline-block;
+  color: var(--blush);
+  font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+}
+
+.letter__sign {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 1.1rem;
+  color: var(--pink);
+  text-shadow: 0 0 12px var(--pink-glow);
+  animation: glowPulse 3s ease-in-out infinite alternate;
+}
+
+/* ============================================================
+   SECTION 5 — FINAL SURPRISE  🎉
+   ============================================================ */
+.final {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 80%, rgba(255, 45, 85, .08), transparent 55%),
+    var(--bg-mid);
+}
+
+.final__hidden {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.8s var(--ease-out),
+    opacity 0.8s var(--ease-out),
+    margin 0.8s;
+  margin-top: 0;
+}
+
+.final__hidden.visible {
+  max-height: 400px;
+  opacity: 1;
+  margin-top: 2.5rem;
+}
+
+.final__msg-card {
+  background:
+    linear-gradient(160deg, rgba(46, 18, 37, .8), rgba(26, 10, 20, .9));
+  border: 1px solid rgba(255, 77, 109, .2);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, .3),
+    0 0 40px rgba(255, 45, 85, .08);
+}
+
+.final__msg {
+  font-family: var(--ff-heading);
+  font-style: italic;
+  font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+  color: var(--blush);
+  margin-bottom: 0.8rem;
+  line-height: 1.8;
+  text-shadow: 0 0 12px rgba(255, 194, 209, .15);
+}
+
+.final__msg-sub {
+  font-size: clamp(0.9rem, 2.3vw, 1rem);
+  color: var(--rose);
+  margin-bottom: 1.2rem;
+}
+
+.final__hearts {
+  display: inline-block;
+  font-size: 1.8rem;
+  letter-spacing: 0.3em;
+  animation: heartPulse 1.5s ease-in-out infinite;
+}
+
+/* ============================================================
+   FOOTER  💖
+   ============================================================ */
+.footer {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  font-size: 0.9rem;
+  color: var(--rose);
+  border-top: 1px solid rgba(255, 77, 109, .1);
+  background: linear-gradient(180deg, var(--bg-deep), #0d0508);
+}
+
+.footer__hearts {
+  margin-top: 0.5rem;
+  letter-spacing: 0.3em;
+  font-size: 1.1rem;
+  animation: heartPulse 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   ANIMATIONS — FADE-IN ON LOAD
+   ============================================================ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: fadeUp 0.9s var(--ease-out) forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.3s;
+}
+
+.delay-2 {
+  animation-delay: 0.6s;
+}
+
+.delay-3 {
+  animation-delay: 0.9s;
+}
+
+.delay-4 {
+  animation-delay: 1.2s;
+}
+
+.delay-5 {
+  animation-delay: 1.5s;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Scroll reveal ─────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s var(--ease-out),
+    transform 0.8s var(--ease-out);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   BACKGROUND DECORATIVE ELEMENTS
+   ============================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 15% 25%, rgba(255, 45, 85, .04), transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(255, 194, 209, .03), transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================================
+   SURPRISE CONTENT WRAPPER — hidden until PIN unlocked 🔓
+   ============================================================ */
+.surprise-content--hidden {
+  opacity: 0;
+  pointer-events: none;
+  max-height: 0;
+  overflow: hidden;
+  transition: none;
+}
+
+.surprise-content--revealed {
+  opacity: 1;
+  pointer-events: auto;
+  max-height: none;
+  animation: surpriseReveal 1.2s var(--ease-out) forwards;
+}
+
+@keyframes surpriseReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   PIN LOCK SCREEN  🔐💖
+   ============================================================ */
+
+/* Full-screen section background */
+.lock {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 45, 85, .2) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 90%, rgba(255, 194, 209, .06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(214, 51, 132, .08) 0%, transparent 45%),
+    var(--bg-deep);
+}
+
+/* Card container */
+.lock__card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background:
+    linear-gradient(160deg, rgba(46, 18, 37, .92), rgba(26, 10, 20, .97));
+  border: 1px solid rgba(255, 77, 109, .25);
+  border-radius: 28px;
+  padding: clamp(2rem, 6vw, 3rem) clamp(1.5rem, 5vw, 2.5rem);
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, .5),
+    0 0 60px rgba(255, 45, 85, .1),
+    inset 0 1px 0 rgba(255, 194, 209, .08);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Decorative corner emojis */
+.lock__deco {
+  position: absolute;
+  font-size: 1.6rem;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.lock__deco--tl {
+  top: 14px;
+  left: 16px;
+  animation: heartFloat 4s ease-in-out infinite;
+}
+
+.lock__deco--tr {
+  top: 14px;
+  right: 16px;
+  animation: heartFloat 5s ease-in-out infinite reverse;
+}
+
+.lock__deco--bl {
+  bottom: 14px;
+  left: 16px;
+  animation: heartFloat 6s ease-in-out infinite;
+}
+
+.lock__deco--br {
+  bottom: 14px;
+  right: 16px;
+  animation: heartFloat 4.5s ease-in-out infinite reverse;
+}
+
+/* Lock icon — big, central */
+.lock__icon {
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  margin-bottom: 0.6rem;
+  filter: drop-shadow(0 0 14px rgba(255, 77, 109, .45));
+  animation: lockIconPulse 3s ease-in-out infinite;
+}
+
+@keyframes lockIconPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 10px rgba(255, 77, 109, .3));
+  }
+
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 22px rgba(255, 77, 109, .6));
+  }
+}
+
+/* Unlock success state for lock icon */
+.lock__icon--unlocked {
+  animation: unlockBounce 0.6s var(--ease-out) forwards !important;
+}
+
+@keyframes unlockBounce {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  40% {
+    transform: scale(1.35) rotate(-12deg);
+  }
+
+  70% {
+    transform: scale(0.95) rotate(6deg);
+  }
+
+  100% {
+    transform: scale(1.1) rotate(0deg);
+  }
+}
+
+/* Title */
+.lock__title {
+  font-family: var(--ff-heading);
+  font-size: clamp(1.05rem, 3.2vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 0.4rem;
+  background: linear-gradient(135deg, var(--pink-hot), var(--blush));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.lock__subtitle {
+  font-size: clamp(0.85rem, 2.2vw, 0.95rem);
+  color: rgba(255, 194, 209, .6);
+  margin-bottom: 1.8rem;
+  font-style: italic;
+}
+
+/* ── PIN dot display ────────────────────────────────────── */
+.lock__display {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+  padding: 0.9rem 1.5rem;
+  border: 2px solid rgba(255, 77, 109, .25);
+  border-radius: 50px;
+  background: rgba(0, 0, 0, .25);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, .3),
+    0 0 20px rgba(255, 77, 109, .06);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Glow border when filling */
+.lock__display--active {
+  border-color: rgba(255, 77, 109, .55);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, .3),
+    0 0 25px rgba(255, 77, 109, .2);
+}
+
+/* Error state border */
+.lock__display--error {
+  border-color: rgba(255, 80, 80, .7);
+  box-shadow: 0 0 20px rgba(255, 80, 80, .25);
+}
+
+/* Individual PIN dot */
+.pin__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 194, 209, .4);
+  background: transparent;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.pin__dot--filled {
+  background: linear-gradient(135deg, var(--pink-hot), var(--pink));
+  border-color: var(--pink);
+  box-shadow: 0 0 10px rgba(255, 77, 109, .55);
+  transform: scale(1.1);
+}
+
+/* ── Error message ─────────────────────────────────────── */
+.lock__error {
+  font-size: 0.85rem;
+  color: #ff8080;
+  min-height: 1.4rem;
+  margin-bottom: 1.2rem;
+  transition: opacity 0.3s;
+  text-shadow: 0 0 8px rgba(255, 80, 80, .3);
+}
+
+/* ── Dial pad ───────────────────────────────────────────── */
+.dialpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  max-width: 280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Base dial button */
+.dialpad__btn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 77, 109, .3);
+  background:
+    linear-gradient(160deg, rgba(46, 18, 37, .8), rgba(26, 10, 20, .9));
+  color: var(--white);
+  font-family: var(--ff-body);
+  font-size: 1.3rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    transform 0.15s var(--ease-out),
+    box-shadow 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+  justify-self: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.dialpad__btn:hover {
+  border-color: rgba(255, 77, 109, .65);
+  background: linear-gradient(160deg, rgba(255, 45, 85, .18), rgba(46, 18, 37, .9));
+  box-shadow:
+    0 0 18px rgba(255, 77, 109, .25),
+    0 6px 18px rgba(0, 0, 0, .35);
+  transform: translateY(-2px);
+}
+
+.dialpad__btn:active,
+.dialpad__btn--pressed {
+  transform: scale(0.88) !important;
+  background: linear-gradient(135deg, var(--pink-hot), #c0215c);
+  border-color: var(--pink-hot);
+  box-shadow: 0 0 20px rgba(255, 45, 85, .5);
+}
+
+/* Action buttons (CLR / DEL) — slightly different tint */
+.dialpad__btn--action {
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-color: rgba(255, 194, 209, .2);
+  color: var(--blush);
+  letter-spacing: 0.03em;
+}
+
+.dialpad__btn--action:hover {
+  border-color: rgba(255, 194, 209, .5);
+  background: linear-gradient(160deg, rgba(255, 194, 209, .12), rgba(46, 18, 37, .9));
+  color: var(--white);
+}
+
+/* ── Hint text ───────────────────────────────────────────── */
+.lock__hint {
+  margin-top: 1.5rem;
+  font-size: clamp(0.78rem, 2vw, 0.88rem);
+  color: rgba(255, 194, 209, .4);
+  font-style: italic;
+}
+
+/* ── Shake animation (wrong PIN) ────────────────────────── */
+@keyframes shakeError {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  15% {
+    transform: translateX(-10px);
+  }
+
+  30% {
+    transform: translateX(10px);
+  }
+
+  45% {
+    transform: translateX(-8px);
+  }
+
+  60% {
+    transform: translateX(8px);
+  }
+
+  75% {
+    transform: translateX(-5px);
+  }
+
+  90% {
+    transform: translateX(5px);
+  }
+}
+
+.dialpad--shake {
+  animation: shakeError 0.55s var(--ease-out);
+}
+
+.lock__display--shake {
+  animation: shakeError 0.55s var(--ease-out);
+}
+
+/* ── Lock screen fade-out on success ────────────────────── */
+@keyframes lockFadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  60% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+    display: none;
+  }
+}
+
+.lock--unlocking {
+  animation: lockFadeOut 0.9s var(--ease-out) forwards;
+  pointer-events: none;
+}
+
+/* ── Success glow ring on display ───────────────────────── */
+.lock__display--success {
+  border-color: rgba(255, 77, 109, .8) !important;
+  box-shadow:
+    0 0 30px rgba(255, 77, 109, .35),
+    inset 0 2px 8px rgba(0, 0, 0, .2) !important;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .letter__card {
+    padding: 1.5rem;
+  }
+
+  .letter__shayari {
+    padding: 1rem 1.2rem;
+  }
+
+  .distance__icons {
+    font-size: 1.3rem;
+  }
+
+  .distance__line {
+    width: 30px;
+  }
+
+  .gallery__emoji-badge {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery__grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .gallery__photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero__title {
+    font-size: clamp(1.8rem, 9vw, 2.8rem);
+  }
+
+  .hero__hearts-ring {
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+  }
+
+  .final__msg-card {
+    padding: 1.5rem;
+  }
+
+  /* Smaller dial buttons on tiny screens */
+  .dialpad__btn {
+    width: 58px;
+    height: 58px;
+    font-size: 1.1rem;
+  }
+
+  .dialpad {
+    gap: 0.55rem;
+  }
+
+  .lock__card {
+    padding: 1.6rem 1.2rem;
+  }
+
+  .lock__title {
+    font-size: clamp(0.95rem, 4.5vw, 1.15rem);
+  }
+}

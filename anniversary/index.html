@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Anniversary – Forever Begins Here 💍</title>
+    <meta name="description" content="Celebrate your beautiful love story with a cinematic anniversary experience." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════ CANVAS PARTICLES ═══════════ -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ═══════════════════════════════ FLOATING HEARTS ══════════════ -->
+    <div id="floatingHearts" class="floating-hearts-layer"></div>
+
+    <!-- ═══════════════════════════════ ROSE PETALS ══════════════════ -->
+    <div id="rosePetals" class="rose-petals-layer hidden"></div>
+
+    <!-- ═══════════════════════════════ CONFETTI ═════════════════════ -->
+    <canvas id="confettiCanvas" class="hidden"></canvas>
+
+    <!-- ═══════════════════════════════ AUDIO ════════════════════════ -->
+    <audio id="bgMusic" loop>
+        <!-- Web Audio API will generate ambient tones -->
+    </audio>
+
+    <!-- ════════════════════════════════════════════════════════════════
+     SCREEN 1 – ENTRY  (Redesigned: Pink/White + Panda Game)
+═══════════════════════════════════════════════════════════════════ -->
+    <div id="screen1" class="screen active">
+        <!-- Animated bg blobs -->
+        <div class="home-blob blob1"></div>
+        <div class="home-blob blob2"></div>
+        <div class="home-blob blob3"></div>
+
+        <!-- Animated ring orbits -->
+        <div class="orbit-ring orbit1"><span>💍</span></div>
+        <div class="orbit-ring orbit2"><span>💕</span></div>
+        <div class="orbit-ring orbit3"><span>✨</span></div>
+
+        <div class="screen-content home-content">
+            <div class="entry-panel">
+
+                <!-- ── HEADER ───────────────────────────────────── -->
+                <div class="home-header">
+                    <div class="crown-row">
+                        <span class="crown-anim">👑</span>
+                        <span class="crown-heart crown-heart-left">❤️</span>
+                        <span class="crown-heart crown-heart-right">❤️</span>
+                    </div>
+                    <h1 class="serif home-title" id="homeTitle"></h1>
+                    <p class="home-tagline">✨ A story written in love ✨</p>
+                </div>
+
+                <!-- ── NAME INPUTS ──────────────────────────────── -->
+                <div class="names-section glass-card name-card">
+                    <p class="section-label">💑 Who is this love story about?</p>
+                    <div class="input-row">
+                        <div class="input-wrap-v">
+                            <span class="input-icon-v">🌸</span>
+                            <input id="name1" type="text" placeholder="Partner 1 Name" maxlength="30" autocomplete="off"
+                                oninput="onNameInput(1)" />
+                            <span class="input-tick" id="tick1">✓</span>
+                        </div>
+                        <div class="heart-between" id="heartBetween">🤍</div>
+                        <div class="input-wrap-v">
+                            <span class="input-icon-v">🌹</span>
+                            <input id="name2" type="text" placeholder="Partner 2 Name" maxlength="30" autocomplete="off"
+                                oninput="onNameInput(2)" />
+                            <span class="input-tick" id="tick2">✓</span>
+                        </div>
+                    </div>
+                    <!-- Name preview banner -->
+                    <div class="name-preview" id="namePreview">
+                        <span id="previewText"></span>
+                    </div>
+                    <p id="errorMsg" class="error-msg hidden">Please enter both names 💕</p>
+                </div>
+
+                <!-- ── PANDA GAME ────────────────────────────────── -->
+                <div class="panda-section glass-card panda-card" id="pandaSection">
+                    <div class="panda-stage" id="pandaStage">
+                        <!-- Pandas (SVG injected by JS) -->
+                        <div id="pandaLeft" class="panda-wrap panda-left"></div>
+                        <div id="pandaRight" class="panda-wrap panda-right"></div>
+
+                        <!-- Speech bubble -->
+                        <div class="speech-bubble" id="speechBubble">
+                            <span class="bubble-text" id="bubbleText">🐼 Do you still love me?</span>
+                        </div>
+
+                        <!-- YES / NO buttons -->
+                        <div class="panda-btns" id="pandaBtns">
+                            <button class="panda-btn yes-btn" id="yesBtn" onclick="pandaYes()">
+                                <span>Yes! 💓</span>
+                            </button>
+                            <button class="panda-btn no-btn" id="noBtn" onclick="pandaNo()">
+                                <span>No 😟</span>
+                            </button>
+                        </div>
+
+                        <!-- Heart burst (hidden until YES) -->
+                        <div class="panda-hearts" id="pandaHearts"></div>
+                    </div>
+                </div>
+
+                <!-- ── BEGIN BUTTON (initially hidden) ─────────── -->
+                <div class="begin-wrap" id="beginWrap">
+                    <button id="btnBegin" class="btn-primary sparkle-btn home-btn" onclick="goToScreen2()">
+                        <span class="btn-text">Begin the Journey 💖</span>
+                        <span class="btn-sparkle"></span>
+                        <span class="btn-shine"></span>
+                    </button>
+                    <p class="begin-hint">Your love story awaits ✨</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+     SCREEN 2 – DATE INPUT
+═══════════════════════════════════════════════════════════════════ -->
+    <div id="screen2" class="screen">
+        <!-- Pink blob decorations -->
+        <div class="home-blob blob1" style="opacity:0.7"></div>
+        <div class="home-blob blob2" style="opacity:0.6"></div>
+        <!-- Orbit rings -->
+        <div class="orbit-ring orbit1"><span>💕</span></div>
+        <div class="orbit-ring orbit2"><span>🌸</span></div>
+        <div class="screen-content">
+            <div class="glass-card date-card">
+                <div class="rings-animation">
+                    <span class="ring r1">💍</span>
+                    <span class="ring r2">💍</span>
+                </div>
+                <h2 class="serif headline">When Did Forever Begin?</h2>
+                <p class="subtext">The day that changed everything.</p>
+
+                <div class="input-wrap date-wrap">
+                    <span class="input-icon">📅</span>
+                    <input id="weddingDate" type="date" />
+                </div>
+
+                <button id="btnReveal" class="btn-primary sparkle-btn" onclick="goToScreen3()">
+                    <span class="btn-text">Reveal Our Story ✨</span>
+                    <span class="btn-sparkle"></span>
+                </button>
+
+                <p id="dateError" class="error-msg hidden">Please choose your special date 💕</p>
+                <button class="btn-back" onclick="goBackTo(1)">← Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+     SCREEN 3 – ANIMATED TIMELINE
+═══════════════════════════════════════════════════════════════════ -->
+    <div id="screen3" class="screen">
+        <!-- Pink blobs for timeline screen -->
+        <div class="home-blob blob1" style="opacity:0.55"></div>
+        <div class="home-blob blob2" style="opacity:0.5"></div>
+        <div class="home-blob blob3" style="opacity:0.4"></div>
+
+        <div class="timeline-header">
+            <h2 class="serif headline glow-text">Our Love Story</h2>
+            <p class="subtext" id="coupleNameDisplay"></p>
+        </div>
+
+        <div class="timeline-container">
+            <div class="golden-line"></div>
+
+            <!-- Event 1 – First Meet -->
+            <div class="timeline-event" id="event1" data-event="1">
+                <div class="event-dot"><span>✦</span></div>
+                <div class="glass-card event-card">
+                    <div class="avatar-scene" id="scene-meet">
+                        <!-- SVG Avatars injected by JS -->
+                    </div>
+                    <div class="event-text">
+                        <span class="event-label gold">Chapter 1</span>
+                        <h3 class="serif">First Meet</h3>
+                        <p class="typewriter" data-text="It all started with a simple hello…"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event 2 – Engagement -->
+            <div class="timeline-event" id="event2" data-event="2">
+                <div class="event-dot"><span>✦</span></div>
+                <div class="glass-card event-card">
+                    <div class="avatar-scene" id="scene-engagement">
+                    </div>
+                    <div class="event-text">
+                        <span class="event-label gold">Chapter 2</span>
+                        <h3 class="serif">Engagement</h3>
+                        <p class="typewriter" data-text="A promise to stay forever."></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event 3 – Wedding Day -->
+            <div class="timeline-event" id="event3" data-event="3">
+                <div class="event-dot"><span>✦</span></div>
+                <div class="glass-card event-card">
+                    <div class="avatar-scene" id="scene-wedding">
+                    </div>
+                    <div class="event-text">
+                        <span class="event-label gold">Chapter 3</span>
+                        <h3 class="serif">Wedding Day</h3>
+                        <p class="typewriter" data-text="The day two souls became one."></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event 4 – Today -->
+            <div class="timeline-event" id="event4" data-event="4">
+                <div class="event-dot"><span>✦</span></div>
+                <div class="glass-card event-card">
+                    <div class="avatar-scene" id="scene-today">
+                    </div>
+                    <div class="event-text">
+                        <span class="event-label gold">Chapter 4</span>
+                        <h3 class="serif">Today</h3>
+                        <p class="typewriter" data-text="Still choosing each other, every single day."></p>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- end timeline-container -->
+
+        <div class="reveal-btn-wrap">
+            <button class="btn-primary sparkle-btn big" onclick="goToFinal()">
+                <span class="btn-text">See Our Celebration 🌹</span>
+                <span class="btn-sparkle"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+     SCREEN 4 – CINEMATIC FINAL REVEAL
+═══════════════════════════════════════════════════════════════════ -->
+    <div id="screen4" class="screen final-screen">
+        <div class="final-backdrop"></div>
+        <!-- Pink blob decorations for final -->
+        <div class="home-blob blob1" style="opacity:0.6;z-index:1"></div>
+        <div class="home-blob blob2" style="opacity:0.5;z-index:1"></div>
+        <div class="final-content">
+            <span class="final-ring-icon animate-pulse-ring">💍</span>
+            <div class="final-text-wrap">
+                <p class="final-label serif">Happy Anniversary</p>
+                <h1 class="final-names serif" id="finalNames"></h1>
+            </div>
+            <p class="final-years" id="finalYears"></p>
+            <div class="heartbeat-glow"></div>
+
+            <div class="cta-section">
+                <div class="glass-card cta-card">
+                    <p class="cta-text">Want a personalized anniversary website?</p>
+                    <p class="cta-dm">DM <span class="bold" style="color:#c0446e">'FOREVER'</span> 💍</p>
+                </div>
+            </div>
+
+            <button class="btn-back light" onclick="goBackTo(1)">🔄 Start Over</button>
+        </div>
+    </div>
+
+    <!-- TRANSITION OVERLAY (pink flash) -->
+    <div id="transitionOverlay" class="transition-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <meta name="description"
+        content="Ghar Ki Pehli Shaadi – Nihal & Ranjana's Wedding Announcement. Join us in celebrating love & togetherness on 09.03.2026." />
+    <title>Ghar Ki Pehli Shaadi 💍 | Nihal & Ranjana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- MUSIC TOGGLE -->
+    <button id="music-toggle" class="music-btn" aria-label="Toggle music">
+        <span class="music-icon">🎵</span>
+        <span class="music-label">Music</span>
+    </button>
+
+    <!-- PROGRESS BAR -->
+    <div id="progress-bar">
+        <div id="progress-fill"></div>
+    </div>
+
+    <!-- ===== SCENE 1: DRAMATIC OPENING ===== -->
+    <section id="scene-1" class="scene active">
+        <canvas id="dust-canvas"></canvas>
+        <div class="scene1-content">
+            <div id="text-finally" class="dramatic-text">FINALLY…</div>
+            <div id="text-happening" class="dramatic-text hidden">It's happening…</div>
+        </div>
+    </section>
+
+    <!-- ===== SCENE 2: CHAT CONVERSATION ===== -->
+    <section id="scene-2" class="scene">
+        <div class="chat-wrapper">
+            <div class="chat-header">
+                <div class="chat-avatar">👨‍👦</div>
+                <div class="chat-info">
+                    <span class="chat-name">Bhai 💬</span>
+                    <span class="chat-status">Online</span>
+                </div>
+                <div class="chat-icons">
+                    <span>📞</span><span>🎥</span><span>⋮</span>
+                </div>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <!-- Messages injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SCENE 3: GRAND ANNOUNCEMENT ===== -->
+    <section id="scene-3" class="scene">
+        <canvas id="sparkle-canvas"></canvas>
+        <div class="golden-rays"></div>
+        <div class="scene3-content">
+            <div class="mandala-ornament top">✦ ❋ ✦</div>
+            <h1 class="grand-title" id="grand-title">Ghar Ki Pehli Shaadi</h1>
+            <div class="grand-ring">💍</div>
+            <div class="mandala-ornament bottom">✦ ❋ ✦</div>
+        </div>
+    </section>
+
+    <!-- ===== SCENE 4: COUPLE REVEAL ===== -->
+    <section id="scene-4" class="scene">
+        <div class="petals-container" id="reveal-petals"></div>
+        <div class="spotlight-left"></div>
+        <div class="spotlight-right"></div>
+        <div class="couple-container">
+            <div class="avatar-side" id="bride-side">
+                <div class="avatar bride-avatar">
+                    <!-- Bride Real Photo Circle Frame -->
+                    <div class="photo-circle-wrapper">
+                        <div class="photo-ring-outer"></div>
+                        <div class="photo-ring-inner"></div>
+                        <div class="photo-circle bride-photo">
+                            <img src="ranjana.jpg" alt="Ranjana - The Bride" class="couple-photo" />
+                            <div class="photo-vignette"></div>
+                        </div>
+                        <div class="photo-glow bride-glow"></div>
+                        <div class="photo-ornament top-ornament">✦</div>
+                        <div class="photo-ornament bottom-ornament">✦</div>
+                    </div>
+                    <!-- Sparkle overlays -->
+                    <div class="avatar-sparkles" id="bride-sparkles"></div>
+                </div>
+                <div class="name-plate">
+                    <span class="presenting-text">♥</span>
+                    <h2 class="couple-name" id="bride-name">Ranjana</h2>
+                    <span class="name-subtitle">The Bride 👰</span>
+                </div>
+            </div>
+
+            <div class="and-divider">
+                <div class="and-line"></div>
+                <span class="and-text">&amp;</span>
+                <div class="and-line"></div>
+            </div>
+
+            <div class="avatar-side" id="groom-side">
+                <div class="avatar groom-avatar">
+                    <!-- Groom Real Photo Circle Frame -->
+                    <div class="photo-circle-wrapper">
+                        <div class="photo-ring-outer"></div>
+                        <div class="photo-ring-inner"></div>
+                        <div class="photo-circle groom-photo">
+                            <img src="nihal.png" alt="Nihal - The Groom" class="couple-photo" />
+                            <div class="photo-vignette"></div>
+                        </div>
+                        <div class="photo-glow groom-glow"></div>
+                        <div class="photo-ornament top-ornament">✦</div>
+                        <div class="photo-ornament bottom-ornament">✦</div>
+                    </div>
+                    <!-- Sparkle overlays -->
+                    <div class="avatar-sparkles" id="groom-sparkles"></div>
+                </div>
+                <div class="name-plate">
+                    <span class="presenting-text">♥</span>
+                    <h2 class="couple-name" id="groom-name">Nihal</h2>
+                    <span class="name-subtitle">The Groom 🤵</span>
+                </div>
+            </div>
+        </div>
+        <div class="presenting-label">
+            <p class="presenting-word">Presenting…</p>
+        </div>
+    </section>
+
+    <!-- ===== SCENE 5: CELEBRATION ===== -->
+    <section id="scene-5" class="scene">
+        <canvas id="confetti-canvas"></canvas>
+        <div class="celebration-content">
+            <div class="save-date-label">Save The Date</div>
+            <div class="save-date-icon">💌</div>
+            <div class="wedding-date-wrapper">
+                <div class="date-glow-ring"></div>
+                <div class="wedding-date" id="wedding-date">09.03.2026</div>
+            </div>
+            <p class="date-detail">Monday, 9th March 2026</p>
+            <!-- Baraat animation -->
+            <div class="baraat-track">
+                <div class="baraat-parade" id="baraat">
+                    <span class="baraat-person">🐎</span>
+                    <span class="baraat-person">🥁</span>
+                    <span class="baraat-person">🕺</span>
+                    <span class="baraat-person">🎺</span>
+                    <span class="baraat-person">🕺</span>
+                    <span class="baraat-person">👯</span>
+                    <span class="baraat-person">🥁</span>
+                    <span class="baraat-person">🕺</span>
+                    <span class="baraat-person">🎉</span>
+                    <span class="baraat-person">🎊</span>
+                    <span class="baraat-person">🐎</span>
+                    <span class="baraat-person">🥁</span>
+                    <span class="baraat-person">🕺</span>
+                    <span class="baraat-person">🎺</span>
+                    <span class="baraat-person">🕺</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SCENE 6: EMOTIONAL TOUCH ===== -->
+    <section id="scene-6" class="scene">
+        <div class="emotional-bg"></div>
+        <div class="emotional-content">
+            <div class="quote-ornament">❝</div>
+            <p class="emotional-line" id="emo-line1">From childhood fights…</p>
+            <p class="emotional-line" id="emo-line2">To wedding nights 😏</p>
+            <div class="emotional-divider">
+                <span>✦</span>
+                <span class="divider-line"></span>
+                <span>✦</span>
+            </div>
+            <p class="emotional-chapter" id="emo-chapter">Our family begins a new chapter.</p>
+            <div class="emotional-flowers">🌹 🌸 🌺</div>
+        </div>
+    </section>
+
+    <!-- ===== FINAL SCREEN: CTA ===== -->
+    <section id="scene-final" class="scene">
+        <canvas id="final-sparkle-canvas"></canvas>
+        <div class="final-content">
+            <div class="final-ring-anim">💍</div>
+            <h2 class="final-headline">Join us in celebrating</h2>
+            <p class="final-sub">love &amp; togetherness</p>
+            <div class="final-couple-names">
+                <span>Nihal</span>
+                <span class="heart-sep">♥</span>
+                <span>Ranjana</span>
+            </div>
+            <div class="final-date-badge">09 · 03 · 2026</div>
+
+            <div class="cta-buttons">
+                <button id="replay-btn" class="cta-btn primary-btn">
+                    <span>↺</span> Replay
+                </button>
+                <button id="music-btn-2" class="cta-btn secondary-btn">
+                    <span id="music-icon-2">🔇</span> Music
+                </button>
+            </div>
+
+            <div class="promo-footer">
+                <p>Want a custom wedding website?</p>
+                <p class="promo-link">DM us 💻✨</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCENE NAVIGATION DOTS -->
+    <div id="scene-dots">
+        <button class="dot active" data-scene="1" aria-label="Scene 1"></button>
+        <button class="dot" data-scene="2" aria-label="Scene 2"></button>
+        <button class="dot" data-scene="3" aria-label="Scene 3"></button>
+        <button class="dot" data-scene="4" aria-label="Scene 4"></button>
+        <button class="dot" data-scene="5" aria-label="Scene 5"></button>
+        <button class="dot" data-scene="6" aria-label="Scene 6"></button>
+        <button class="dot" data-scene="7" aria-label="Final Scene"></button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

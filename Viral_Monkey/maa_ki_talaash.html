@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>माँ की तलाश… 🥀</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            background: #000;
+            overflow: hidden;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        /* ── FULL-SCREEN VIDEO BACKGROUND ── */
+        #bg-video {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            filter: brightness(0.55) saturate(0.85);
+        }
+
+        /* ── CINEMATIC OVERLAYS ── */
+        .overlay-vignette {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 60% at 50% 50%, transparent 30%, rgba(0, 0, 0, 0.72) 100%),
+                linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 20%, transparent 75%, rgba(0, 0, 0, 0.80) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* subtle warm dust grain */
+        .overlay-grain {
+            position: fixed;
+            inset: 0;
+            opacity: 0.18;
+            z-index: 2;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+            animation: grain 0.12s steps(1) infinite;
+        }
+
+        @keyframes grain {
+            0% {
+                transform: translate(0, 0)
+            }
+
+            25% {
+                transform: translate(-2px, 1px)
+            }
+
+            50% {
+                transform: translate(1px, -2px)
+            }
+
+            75% {
+                transform: translate(-1px, 2px)
+            }
+        }
+
+        /* ── letterbox bars for cinematic feel ── */
+        .bar-top,
+        .bar-bottom {
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 44px;
+            background: #000;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .bar-top {
+            top: 0;
+        }
+
+        .bar-bottom {
+            bottom: 0;
+        }
+
+        /* ── SCENE CONTAINER ── */
+        #reel {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── SCENE ── */
+        .scene {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.4s ease;
+        }
+
+        .scene.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ── TEXT BLOCK ── */
+        .scene-text {
+            text-align: center;
+            max-width: 820px;
+            width: 100%;
+        }
+
+        .line {
+            display: block;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-weight: 600;
+            color: #fff;
+            text-shadow:
+                0 0 40px rgba(255, 215, 180, 0.85),
+                0 0 80px rgba(255, 195, 145, 0.4),
+                0 4px 16px rgba(0, 0, 0, 0.98);
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+            letter-spacing: 0.04em;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .line.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* sizes */
+        .line-sm {
+            font-size: clamp(32px, 7vw, 44px);
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .line-md {
+            font-size: clamp(46px, 10vw, 64px);
+        }
+
+        .line-lg {
+            font-size: clamp(56px, 12vw, 80px);
+            font-weight: 700;
+        }
+
+        .line-xl {
+            font-size: clamp(68px, 14.5vw, 96px);
+            font-weight: 800;
+        }
+
+        /* golden accent lines */
+        .line-gold {
+            color: #f5c97a;
+            text-shadow:
+                0 0 32px rgba(245, 201, 122, 0.9),
+                0 0 70px rgba(245, 180, 80, 0.5),
+                0 3px 12px rgba(0, 0, 0, 0.95);
+        }
+
+        .line-heart {
+            color: #ff8fa0;
+            text-shadow:
+                0 0 32px rgba(255, 100, 120, 0.9),
+                0 0 70px rgba(255, 80, 100, 0.5),
+                0 3px 12px rgba(0, 0, 0, 0.95);
+        }
+
+        /* scene 1 — soft opener */
+        #scene1 .line {
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        /* pause dot (breathe) */
+        .pause-dot {
+            display: block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            margin: 12px auto 4px;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+        }
+
+        .pause-dot.show {
+            opacity: 1;
+        }
+
+        /* ── DECORATIVE DIVIDER ── */
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(245, 201, 122, 0.6), transparent);
+            margin: 16px auto;
+            opacity: 0;
+            transition: opacity 1s 0.4s ease;
+        }
+
+        .scene.active .divider {
+            opacity: 1;
+        }
+
+        /* ── FINAL SCENE (CTA) ── */
+        #scene5 {
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .cta-box {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s 0.5s ease, transform 1s 0.5s ease;
+            margin-top: 28px;
+            text-align: center;
+        }
+
+        .scene.active .cta-box {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cta-text {
+            font-size: clamp(32px, 7vw, 46px);
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.85;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+        }
+
+        .cta-text strong {
+            color: #ff8fa0;
+            text-shadow: 0 0 14px rgba(255, 100, 120, 0.6);
+        }
+
+        /* ── HEART PULSE ── */
+        .big-heart {
+            font-size: clamp(100px, 20vw, 140px);
+            display: block;
+            text-align: center;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 40px rgba(255, 80, 100, 0.9));
+            margin-bottom: 28px;
+            opacity: 0;
+            transition: opacity 0.8s 1.2s ease;
+        }
+
+        .scene.active .big-heart {
+            opacity: 1;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            14% {
+                transform: scale(1.14);
+            }
+
+            28% {
+                transform: scale(1);
+            }
+
+            42% {
+                transform: scale(1.08);
+            }
+
+            70% {
+                transform: scale(1);
+            }
+        }
+
+        /* ── SCENE NUMBER / PROGRESS DOTS ── */
+        #progress {
+            position: fixed;
+            bottom: 88px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 20;
+        }
+
+        .prog-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.28);
+            transition: background 0.5s ease, transform 0.5s ease;
+        }
+
+        .prog-dot.active {
+            background: #f5c97a;
+            transform: scale(1.4);
+            box-shadow: 0 0 8px rgba(245, 201, 122, 0.7);
+        }
+
+        /* ── FADE OVERLAY ── */
+        #fade-layer {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            opacity: 1;
+            z-index: 999;
+            transition: opacity 1.6s ease;
+            pointer-events: none;
+        }
+
+        #fade-layer.clear {
+            opacity: 0;
+        }
+
+        /* ── WATERMARK ── */
+        .watermark {
+            position: fixed;
+            top: 88px;
+            right: 22px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.28);
+            letter-spacing: 0.08em;
+            z-index: 15;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        /* ── BOTTOM QUOTE TAG ── */
+        #bottom-tag {
+            position: fixed;
+            bottom: 104px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            color: rgba(255, 255, 255, 0.22);
+            z-index: 15;
+            text-transform: uppercase;
+        }
+
+        /* ── SOFT PIANO NOTE PARTICLES ── */
+        .note {
+            position: fixed;
+            font-size: 18px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5;
+            animation: noteFloat 5s ease-in-out forwards;
+        }
+
+        @keyframes noteFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.7);
+            }
+
+            20% {
+                opacity: 0.5;
+            }
+
+            80% {
+                opacity: 0.2;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-90px) scale(1.1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- VIDEO BACKGROUND -->
+    <video id="bg-video" src="viral_monkey.mp4" autoplay muted loop playsinline></video>
+
+    <!-- OVERLAYS -->
+    <div class="overlay-vignette"></div>
+    <div class="overlay-grain"></div>
+
+    <!-- CINEMATIC BARS -->
+    <div class="bar-top"></div>
+    <div class="bar-bottom"></div>
+
+    <!-- FADE IN/OUT LAYER -->
+    <div id="fade-layer"></div>
+
+    <!-- WATERMARK -->
+    <div class="watermark">माँ की तलाश… 🥀</div>
+
+    <!-- PROGRESS DOTS -->
+    <div id="progress">
+        <div class="prog-dot active" id="pd0"></div>
+        <div class="prog-dot" id="pd1"></div>
+        <div class="prog-dot" id="pd2"></div>
+        <div class="prog-dot" id="pd3"></div>
+        <div class="prog-dot" id="pd4"></div>
+    </div>
+
+    <!-- ====== REEL CONTAINER ====== -->
+    <div id="reel">
+
+        <!-- SCENE 1: Soft Intro -->
+        <section class="scene active" id="scene1">
+            <div class="scene-text">
+                <span class="line line-md" id="s1l1">कभी-कभी…</span>
+                <span class="line line-md" id="s1l2">खिलौनों में भी…</span>
+                <span class="line line-md" id="s1l3">कोई अपना ढूंढता है…</span>
+            </div>
+        </section>
+
+        <!-- SCENE 2: Monkey hugging toy -->
+        <section class="scene" id="scene2">
+            <div class="scene-text">
+                <span class="line line-lg" id="s2l1">शायद उसे लगा…</span>
+                <span class="line line-lg line-gold" id="s2l2">ये उसकी माँ है…</span>
+                <div class="divider"></div>
+                <span class="pause-dot" id="s2dot"></span>
+            </div>
+        </section>
+
+        <!-- SCENE 3: Empty world -->
+        <section class="scene" id="scene3">
+            <div class="scene-text">
+                <span class="line line-lg" id="s3l1">माँ चली जाए…</span>
+                <span class="line line-xl line-gold" id="s3l2">तो दुनिया कितनी बड़ी लगती है…</span>
+            </div>
+        </section>
+
+        <!-- SCENE 4: Zoom moment — powerful single line -->
+        <section class="scene" id="scene4">
+            <div class="scene-text">
+                <span class="line line-xl" id="s4l1">और दिल…</span>
+                <span class="line line-xl line-heart" id="s4l2">कितना छोटा…</span>
+            </div>
+        </section>
+
+        <!-- SCENE 5: Final powerful message + CTA -->
+        <section class="scene" id="scene5">
+            <div class="scene-text">
+                <span class="big-heart">❤️</span>
+                <span class="line line-lg line-gold" id="s5l1">माँ सिर्फ इंसानों की नहीं होती…</span>
+                <span class="line line-lg" id="s5l2">ममता हर दिल में होती है…</span>
+            </div>
+
+            <div class="cta-box">
+                <p class="cta-text">
+                    अगर माँ की याद आ गई हो…<br />
+                    तो एक <strong>❤️</strong> जरूर छोड़ना।
+                </p>
+                <p class="cta-text"
+                    style="margin-top:16px; font-size:clamp(20px,4.5vw,28px); color:rgba(255,255,255,0.7);">
+                    माँ को Tag करो ❤️
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ====== SCRIPT ====== -->
+    <script>
+        /* ──────────────────────────────
+           SCENE TIMING  (ms)
+           Each entry: [sceneId, show time, duration before next]
+        ────────────────────────────── */
+        const SCENES = [
+            { id: 'scene1', start: 0, dur: 5500 },
+            { id: 'scene2', start: 5500, dur: 5000 },
+            { id: 'scene3', start: 10500, dur: 5000 },
+            { id: 'scene4', start: 15500, dur: 4500 },
+            { id: 'scene5', start: 20000, dur: 99999 },
+        ];
+
+        /* lines to animate per scene + delays */
+        const LINE_ANIM = {
+            scene1: [
+                { id: 's1l1', delay: 400 },
+                { id: 's1l2', delay: 1400 },
+                { id: 's1l3', delay: 2500 },
+            ],
+            scene2: [
+                { id: 's2l1', delay: 500 },
+                { id: 's2l2', delay: 1600 },
+                { id: 's2dot', delay: 2800, cls: 'pause-dot' },
+            ],
+            scene3: [
+                { id: 's3l1', delay: 400 },
+                { id: 's3l2', delay: 1500 },
+            ],
+            scene4: [
+                { id: 's4l1', delay: 600 },
+                { id: 's4l2', delay: 1700 },
+            ],
+            scene5: [
+                { id: 's5l1', delay: 400 },
+                { id: 's5l2', delay: 1500 },
+            ],
+        };
+
+        let currentScene = 0;
+        const timers = [];
+
+        /* ── initial fade-in ── */
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('fade-layer').classList.add('clear');
+                startScene(0);
+            }, 400);
+        });
+
+        function startScene(idx) {
+            if (idx >= SCENES.length) return;
+            const info = SCENES[idx];
+            const sceneEl = document.getElementById(info.id);
+
+            /* update progress dots */
+            document.querySelectorAll('.prog-dot').forEach((d, i) => {
+                d.classList.toggle('active', i === idx);
+            });
+
+            /* activate scene */
+            sceneEl.classList.add('active');
+
+            /* animate lines */
+            const lines = LINE_ANIM[info.id] || [];
+            lines.forEach(({ id, delay, cls }) => {
+                const t = setTimeout(() => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.add(cls || 'show');
+                }, delay);
+                timers.push(t);
+            });
+
+            /* schedule next scene */
+            if (idx < SCENES.length - 1) {
+                const t = setTimeout(() => {
+                    crossfadeToScene(idx, idx + 1);
+                }, info.dur);
+                timers.push(t);
+            }
+        }
+
+        function crossfadeToScene(fromIdx, toIdx) {
+            const fadeLayer = document.getElementById('fade-layer');
+            const fromEl = document.getElementById(SCENES[fromIdx].id);
+
+            /* Brief black dip between scenes */
+            fadeLayer.style.transition = 'opacity 0.6s ease';
+            fadeLayer.classList.remove('clear');
+
+            setTimeout(() => {
+                fromEl.classList.remove('active');
+                /* reset line classes for from scene */
+                (LINE_ANIM[SCENES[fromIdx].id] || []).forEach(({ id, cls }) => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.remove(cls || 'show');
+                });
+
+                /* fade back in */
+                fadeLayer.style.transition = 'opacity 1.2s ease';
+                fadeLayer.classList.add('clear');
+
+                startScene(toIdx);
+            }, 700);
+        }
+
+        /* ── floating musical note particles ── */
+        const NOTES = ['♩', '♪', '♫', '♬'];
+        function spawnNote() {
+            const el = document.createElement('div');
+            el.className = 'note';
+            el.textContent = NOTES[Math.floor(Math.random() * NOTES.length)];
+            el.style.left = (10 + Math.random() * 80) + 'vw';
+            el.style.top = (60 + Math.random() * 20) + 'vh';
+            el.style.color = `rgba(245,201,122,${0.3 + Math.random() * 0.35})`;
+            el.style.animationDuration = (4 + Math.random() * 3) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 7500);
+        }
+
+        setInterval(spawnNote, 2200);
+
+        /* ── video safety: ensure it plays ── */
+        const vid = document.getElementById('bg-video');
+        vid.addEventListener('canplay', () => {
+            vid.play().catch(() => { });
+        });
+    </script>
+
+</body>
+
+</html>

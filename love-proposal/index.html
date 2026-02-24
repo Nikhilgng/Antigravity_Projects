@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>Do You Love Me? 💖</title>
+    <meta name="description"
+        content="A cute romantic proposal website with floating hearts and funny button interactions 💕" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ===== FLOATING HEARTS BACKGROUND ===== -->
+    <div id="floatingHeartsContainer" class="floating-hearts-container"></div>
+
+    <!-- ===== CONFETTI CANVAS ===== -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- ===== SCREEN 1: NAME INPUT ===== -->
+    <div id="screen-name" class="screen active">
+        <div class="screen-content">
+            <div class="cat-container bounce-in">
+                <img src="cat.png" alt="Cute cat" class="cat-img" id="catName" />
+                <div class="cat-glow"></div>
+            </div>
+            <h1 class="main-title">Heyy You! 🥺💕</h1>
+            <p class="subtitle">Before we begin... tell me your name 💌</p>
+            <div class="name-input-wrapper">
+                <input type="text" id="nameInput" class="name-input" placeholder="Your cute name here 💕" maxlength="20"
+                    autocomplete="off" />
+                <div class="input-glow"></div>
+            </div>
+            <button class="btn-primary" id="startBtn" onclick="startJourney()">
+                <span>Let's Go! 💖</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== SCREEN 2: MAIN QUESTION ===== -->
+    <div id="screen-question" class="screen">
+        <div class="screen-content">
+            <div class="cat-container" id="catQuestionContainer">
+                <img src="cat.png" alt="Cute cat" class="cat-img cat-bounce" id="catQuestion" />
+                <div class="cat-glow pulse"></div>
+            </div>
+
+            <h1 class="main-title" id="questionText">Do You Love Me? 🥺💖</h1>
+            <p class="subtitle" id="questionSub">Be honest 😏💕</p>
+
+            <!-- Love Meter -->
+            <div class="love-meter-container" id="loveMeter">
+                <span class="love-meter-label">Love Level 💕</span>
+                <div class="love-meter-track">
+                    <div class="love-meter-fill" id="loveFill"></div>
+                </div>
+                <span class="love-meter-percent" id="lovePercent">0%</span>
+            </div>
+
+            <div class="btn-group" id="btnGroup">
+                <button class="btn-yes" id="yesBtn" onclick="handleYes()">
+                    💗 Yes
+                </button>
+                <button class="btn-no" id="noBtn" onclick="handleNo()">
+                    😈 No
+                </button>
+            </div>
+
+            <div class="no-counter-text" id="noCounter"></div>
+        </div>
+    </div>
+
+    <!-- ===== SCREEN 3: YES ANIMATION ===== -->
+    <div id="screen-yes" class="screen">
+        <div class="screen-content yes-content">
+            <div class="cat-container">
+                <img src="cat.png" alt="Cute cat" class="cat-img cat-dance" id="catYes" />
+                <div class="cat-glow big-glow"></div>
+            </div>
+
+            <div class="yes-text-sequence">
+                <div class="yes-line" id="yesLine1">Yaaayyy!! 😍💞</div>
+                <div class="yes-line hidden" id="yesLine2">I Love You So Much 💕💗</div>
+                <div class="yes-line hidden" id="yesLine3">Will You Be Mine Forever? 💍🥺</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SCREEN 4: FINAL FOREVER SCREEN ===== -->
+    <div id="screen-final" class="screen">
+        <div class="rose-container" id="roseContainer"></div>
+        <div class="screen-content final-content">
+            <div class="forever-ring">💍</div>
+            <h1 class="forever-title" id="foreverTitle">You + Me = Forever 💞🫶</h1>
+            <p class="forever-sub" id="foreverSub">Loading your name...</p>
+
+            <div class="heartbeat-container">
+                <div class="heartbeat-emoji">💓</div>
+                <div class="heartbeat-line">
+                    <svg viewBox="0 0 300 60" class="ecg-svg">
+                        <polyline class="ecg-path" points="0,30 50,30 70,5 80,55 90,30 300,30" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="final-message" id="finalMessage"></div>
+
+            <button class="btn-share" onclick="shareWebsite()">
+                Tag Your Love 💞 &nbsp;→
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dooron Dooron 💖 × Coding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ===================== ROOT ===================== */
+        :root {
+            --bg: #0d1117;
+            --panel: #161b22;
+            --border: #30363d;
+            --gutter: #1c2128;
+            --cur-col: rgba(88, 166, 255, 0.13);
+            --green: #3fb950;
+            --blue: #58a6ff;
+            --purple: #d2a8ff;
+            --pink: #f778ba;
+            --orange: #ffa657;
+            --yellow: #e3b341;
+            --red: #ff7b72;
+            --white: #e6edf3;
+            --muted: #8b949e;
+            --kw: #ff7b72;
+            --st: #a5d6ff;
+            --fn: #d2a8ff;
+            --cm: #6e7681;
+            --nm: #79c0ff;
+            --gp: 0 0 20px rgba(88, 166, 255, .5), 0 0 45px rgba(88, 166, 255, .2);
+            --gk: 0 0 20px rgba(247, 120, 186, .55), 0 0 45px rgba(247, 120, 186, .22);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            font-family: 'Fira Code', monospace;
+            overflow: hidden;
+            padding: 8px 0;
+        }
+
+        /* ---- cinematic vignette ---- */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse 75% 55% at 50% 48%,
+                    rgba(247, 120, 186, .07) 0%,
+                    rgba(88, 166, 255, .04) 40%,
+                    rgba(0, 0, 0, .88) 100%);
+            pointer-events: none;
+            z-index: 9900;
+        }
+
+        /* film grain */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9901;
+            opacity: .35;
+            animation: grain .15s steps(1) infinite;
+        }
+
+        @keyframes grain {
+
+            0%,
+            100% {
+                transform: translate(0, 0)
+            }
+
+            20% {
+                transform: translate(-2px, 1px)
+            }
+
+            40% {
+                transform: translate(1px, -2px)
+            }
+
+            60% {
+                transform: translate(-1px, 2px)
+            }
+
+            80% {
+                transform: translate(2px, -1px)
+            }
+        }
+
+        /* ===================== EDITOR SHELL ===================== */
+        .editor {
+            width: min(900px, 96vw);
+            height: min(440px, 58vh);
+            background: var(--bg);
+            border-radius: 14px 14px 0 0;
+            border: 1px solid var(--border);
+            border-bottom: none;
+            box-shadow: 0 0 0 1px rgba(48, 54, 61, .45), 0 8px 60px rgba(0, 0, 0, .9),
+                0 0 80px rgba(247, 120, 186, .07);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: editorReveal 1.2s cubic-bezier(.22, 1, .36, 1) both;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes editorReveal {
+            from {
+                opacity: 0;
+                transform: scale(.93) translateY(18px)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0)
+            }
+        }
+
+        /* --- title bar --- */
+        .title-bar {
+            height: 42px;
+            background: #010409;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 8px;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .traffic-lights {
+            display: flex;
+            gap: 8px;
+            margin-right: 6px;
+        }
+
+        .dot {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+        }
+
+        .dot-red {
+            background: #ff5f57;
+            box-shadow: 0 0 6px rgba(255, 95, 87, .6);
+        }
+
+        .dot-yellow {
+            background: #ffbd2e;
+            box-shadow: 0 0 6px rgba(255, 189, 46, .6);
+        }
+
+        .dot-green {
+            background: #28c940;
+            box-shadow: 0 0 6px rgba(40, 201, 64, .6);
+        }
+
+        .tab {
+            height: 29px;
+            padding: 0 13px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-bottom: none;
+            border-radius: 7px 7px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--white);
+            font-size: 12.5px;
+        }
+
+        .tab-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--pink);
+            box-shadow: 0 0 8px var(--pink);
+            animation: pdot 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pdot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .4;
+                transform: scale(.7)
+            }
+        }
+
+        .title-center {
+            flex: 1;
+            text-align: center;
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+
+        /* --- now playing bar --- */
+        .now-playing-bar {
+            background: linear-gradient(90deg,
+                    rgba(247, 120, 186, .13) 0%, rgba(88, 166, 255, .09) 50%, rgba(247, 120, 186, .13) 100%);
+            border-bottom: 1px solid rgba(247, 120, 186, .22);
+            padding: 6px 18px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            flex-shrink: 0;
+            animation: sdown .8s 1.4s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        @keyframes sdown {
+            from {
+                opacity: 0;
+                transform: translateY(-9px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .np-icon {
+            font-size: 17px;
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0)
+            }
+
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .np-text {
+            font-size: 13px;
+            color: var(--pink);
+            font-weight: 600;
+            text-shadow: var(--gk);
+            letter-spacing: .03em;
+        }
+
+        .np-wave {
+            display: flex;
+            gap: 3px;
+            align-items: flex-end;
+            height: 17px;
+            margin-left: auto;
+        }
+
+        .np-wave span {
+            width: 3px;
+            border-radius: 2px;
+            background: var(--pink);
+            animation: wv .8s ease-in-out infinite;
+        }
+
+        .np-wave span:nth-child(1) {
+            height: 5px;
+            animation-delay: 0s
+        }
+
+        .np-wave span:nth-child(2) {
+            height: 11px;
+            animation-delay: .12s
+        }
+
+        .np-wave span:nth-child(3) {
+            height: 17px;
+            animation-delay: .25s
+        }
+
+        .np-wave span:nth-child(4) {
+            height: 9px;
+            animation-delay: .37s
+        }
+
+        .np-wave span:nth-child(5) {
+            height: 5px;
+            animation-delay: .5s
+        }
+
+        @keyframes wv {
+
+            0%,
+            100% {
+                transform: scaleY(.4);
+                opacity: .5
+            }
+
+            50% {
+                transform: scaleY(1);
+                opacity: 1
+            }
+        }
+
+        /* --- editor body --- */
+        .editor-body {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .gutter {
+            width: 52px;
+            background: var(--gutter);
+            border-right: 1px solid var(--border);
+            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .line-num {
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 13px;
+            font-size: 12px;
+            color: var(--muted);
+            transition: color .3s;
+        }
+
+        .line-num.active {
+            color: var(--white);
+        }
+
+        .code-area {
+            flex: 1;
+            padding: 12px 18px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .active-line-bg {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 24px;
+            background: var(--cur-col);
+            border-left: 2px solid var(--blue);
+            transition: top .22s cubic-bezier(.4, 0, .2, 1);
+            pointer-events: none;
+        }
+
+        .code-line {
+            height: 24px;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            line-height: 24px;
+            white-space: pre;
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .code-line.visible {
+            opacity: 1;
+        }
+
+        .kw {
+            color: var(--kw);
+        }
+
+        .fn {
+            color: var(--fn);
+        }
+
+        .st {
+            color: var(--st);
+        }
+
+        .cm {
+            color: var(--cm);
+            font-style: italic;
+        }
+
+        .nm {
+            color: var(--nm);
+        }
+
+        .op {
+            color: var(--kw);
+        }
+
+        .wh {
+            color: var(--white);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 16px;
+            background: var(--blue);
+            margin-left: 1px;
+            vertical-align: middle;
+            box-shadow: var(--gp);
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0
+            }
+        }
+
+        /* --- status bar --- */
+        .status-bar {
+            height: 24px;
+            background: linear-gradient(90deg, rgba(88, 166, 255, .14) 0%, rgba(247, 120, 186, .11) 100%);
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            gap: 15px;
+            font-size: 11px;
+            color: var(--muted);
+            flex-shrink: 0;
+        }
+
+        .sb-branch {
+            color: var(--pink);
+        }
+
+        .sb-lang {
+            color: var(--blue);
+            margin-left: auto;
+        }
+
+        /* ===================== LYRICS PANEL ===================== */
+        .lyrics-panel {
+            width: min(900px, 96vw);
+            min-height: 160px;
+            background: linear-gradient(180deg,
+                    rgba(13, 17, 23, 0.97) 0%,
+                    rgba(18, 10, 28, 0.97) 100%);
+            border: 1px solid var(--border);
+            border-top: 2px solid rgba(247, 120, 186, .35);
+            border-radius: 0 0 14px 14px;
+            padding: 14px 28px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .85),
+                0 0 60px rgba(247, 120, 186, .06);
+            overflow: hidden;
+            animation: editorReveal 1.2s .1s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        /* decorative side glow lines */
+        .lyrics-panel::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--pink), transparent, var(--blue));
+            opacity: .5;
+        }
+
+        /* lyrics label */
+        .lyrics-label {
+            font-size: 10px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: rgba(247, 120, 186, .55);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .lyrics-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(247, 120, 186, .3), transparent);
+        }
+
+        /* individual lyric row */
+        .lyric-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            height: 32px;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity .5s ease, transform .5s ease;
+            position: relative;
+        }
+
+        .lyric-row.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .lyric-row.active-lyric .lyric-text {
+            color: #fff;
+            text-shadow: 0 0 18px rgba(247, 120, 186, .8), 0 0 35px rgba(247, 120, 186, .35);
+        }
+
+        .lyric-row.active-lyric .lyric-num {
+            color: var(--pink);
+            text-shadow: var(--gk);
+        }
+
+        .lyric-row.done-lyric .lyric-text {
+            color: var(--muted);
+            text-shadow: none;
+        }
+
+        .lyric-num {
+            font-size: 11px;
+            color: rgba(247, 120, 186, .35);
+            width: 22px;
+            text-align: right;
+            font-family: 'Fira Code', monospace;
+            transition: color .4s, text-shadow .4s;
+        }
+
+        .lyric-bar {
+            width: 3px;
+            height: 22px;
+            background: var(--border);
+            border-radius: 2px;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lyric-bar::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--pink);
+            box-shadow: 0 0 8px var(--pink);
+            height: 0%;
+            transition: height .6s ease;
+        }
+
+        .lyric-row.active-lyric .lyric-bar::after {
+            height: 100%;
+        }
+
+        .lyric-row.done-lyric .lyric-bar::after {
+            height: 100%;
+            background: var(--muted);
+            box-shadow: none;
+        }
+
+        .lyric-text {
+            font-family: 'Noto Sans Devanagari', 'Fira Code', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: rgba(230, 237, 243, .35);
+            letter-spacing: .01em;
+            line-height: 1;
+            transition: color .4s ease, text-shadow .4s ease;
+        }
+
+        /* karaoke char highlight */
+        .lyric-text .lit {
+            color: var(--pink);
+            text-shadow: 0 0 10px rgba(247, 120, 186, .7);
+        }
+
+        .lyric-text .unlit {
+            color: rgba(230, 237, 243, .25);
+        }
+
+        /* progress micro-bar inside active lyric */
+        .lyric-progress {
+            position: absolute;
+            bottom: 0;
+            left: 32px;
+            right: 0;
+            height: 2px;
+            border-radius: 1px;
+            background: rgba(247, 120, 186, .12);
+            overflow: hidden;
+        }
+
+        .lyric-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--pink), var(--blue));
+            border-radius: 1px;
+            transition: width linear;
+        }
+
+        /* ===================== EXTRAS ===================== */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0;
+            animation: floatUp var(--dur, 6s) var(--delay, 0s) ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(.5)
+            }
+
+            20% {
+                opacity: .75
+            }
+
+            80% {
+                opacity: .4
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-80px) scale(1.1)
+            }
+        }
+
+        .rgb-strip {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #f00, #f70, #ff0, #0f0, #0ff, #07f, #70f, #f0f, #f00);
+            background-size: 200% 100%;
+            animation: rgbS 2.8s linear infinite;
+            z-index: 200;
+        }
+
+        @keyframes rgbS {
+            0% {
+                background-position: 0% 0%
+            }
+
+            100% {
+                background-position: 200% 0%
+            }
+        }
+
+        #fade-out {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transition: opacity 2s ease;
+        }
+
+        #fade-out.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- particles -->
+    <div id="particles"></div>
+
+    <!-- rgb strip -->
+    <div class="rgb-strip"></div>
+
+    <!-- fade overlay -->
+    <div id="fade-out"></div>
+
+    <!-- ====== EDITOR ====== -->
+    <div class="editor" id="editor">
+        <!-- title bar -->
+        <div class="title-bar">
+            <div class="traffic-lights">
+                <div class="dot dot-red"></div>
+                <div class="dot dot-yellow"></div>
+                <div class="dot dot-green"></div>
+            </div>
+            <div class="tab">
+                <span>🐍</span>
+                love_story.py
+                <div class="tab-dot"></div>
+            </div>
+            <div class="title-center">~/projects/dil/dooron_dooron</div>
+        </div>
+
+        <!-- now playing -->
+        <div class="now-playing-bar">
+            <div class="np-icon">💿</div>
+            <div class="np-text">Now Playing — Dooron Dooron 💖</div>
+            <div class="np-wave">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <!-- body -->
+        <div class="editor-body">
+            <div class="gutter" id="gutter"></div>
+            <div class="code-area" id="codeArea">
+                <div class="active-line-bg" id="activeLine"></div>
+                <div id="lines"></div>
+            </div>
+        </div>
+
+        <!-- status bar -->
+        <div class="status-bar">
+            <span class="sb-branch">⎇ main</span>
+            <span>● 0 errors</span>
+            <span>❤️ dil.py</span>
+            <span class="sb-lang">Python 3.12</span>
+        </div>
+    </div>
+
+    <!-- ====== LYRICS PANEL ====== -->
+    <div class="lyrics-panel" id="lyricsPanel">
+        <div class="lyrics-label">🎵 Lyrics</div>
+        <div id="lyricRows"></div>
+    </div>
+
+    <!-- ====== SCRIPT ====== -->
+    <script>
+        /* -------------------------------------------------------
+           CODE LINES DATA
+        ------------------------------------------------------- */
+        const CODE_LINES = [
+            { delay: 0, tokens: [{ t: 'kw', v: 'def ' }, { t: 'fn', v: 'love_story' }, { t: 'wh', v: '():' }] },
+            { delay: 1600, tokens: [] },
+            { delay: 2200, tokens: [{ t: 'cm', v: '    # Dooron dooron... phir bhi dil nazdeeq hai' }] },
+            { delay: 3100, tokens: [] },
+            { delay: 4000, tokens: [{ t: 'wh', v: '    sochu = ' }, { t: 'st', v: '"Sochu ke milni te bolaanga ki..."' }] },
+            { delay: 6100, tokens: [{ t: 'wh', v: '    teri  = ' }, { t: 'st', v: '"Teri taan gallan ch shaayari..."' }] },
+            { delay: 8200, tokens: [{ t: 'wh', v: '    soch  = ' }, { t: 'st', v: '"Vekhegi mainu te sochegi kya tu..."' }] },
+            { delay: 10300, tokens: [{ t: 'wh', v: '    main  = ' }, { t: 'st', v: '"Mitti da banda main, tu taan pari..."' }] },
+            { delay: 12400, tokens: [] },
+            { delay: 13000, tokens: [{ t: 'wh', v: '    distance = ' }, { t: 'nm', v: 'True' }] },
+            { delay: 14100, tokens: [{ t: 'wh', v: '    feelings = ' }, { t: 'fn', v: 'float' }, { t: 'wh', v: '(' }, { t: 'st', v: '"inf"' }, { t: 'wh', v: ')' }] },
+            { delay: 15000, tokens: [] },
+            { delay: 15500, tokens: [{ t: 'kw', v: '    if ' }, { t: 'wh', v: 'distance ' }, { t: 'op', v: '==' }, { t: 'wh', v: ' ' }, { t: 'nm', v: 'True' }, { t: 'wh', v: ':' }] },
+            { delay: 16600, tokens: [{ t: 'wh', v: '        ' }, { t: 'fn', v: 'print' }, { t: 'wh', v: '(' }, { t: 'st', v: '"Still yours 💖"' }, { t: 'wh', v: ')' }] },
+            { delay: 17800, tokens: [] },
+            { delay: 18300, tokens: [{ t: 'kw', v: '    while ' }, { t: 'nm', v: 'True' }, { t: 'wh', v: ':' }] },
+            { delay: 19200, tokens: [{ t: 'wh', v: '        love ' }, { t: 'op', v: '+=' }, { t: 'wh', v: ' you  ' }, { t: 'cm', v: '# ❤️' }] },
+            { delay: 20400, tokens: [] },
+            { delay: 21000, tokens: [{ t: 'wh', v: '    ' }, { t: 'fn', v: 'print' }, { t: 'wh', v: '(' }, { t: 'st', v: '"Dooron dooron main... ❤️"' }, { t: 'wh', v: ')' }], final: true },
+            { delay: 22400, tokens: [] },
+            { delay: 22800, tokens: [{ t: 'fn', v: 'love_story' }, { t: 'wh', v: '()' }] },
+        ];
+
+        /* -------------------------------------------------------
+           LYRICS DATA  — (text, startMs, durationMs)
+           Timed to match song speed ~2.1 sec/line at 1x
+        ------------------------------------------------------- */
+        const LYRICS = [
+            { text: 'सोचूं के मिलनी ते बोलंगा की', start: 4000, dur: 2100 },
+            { text: 'तेरी ता गल्लां च शायरी', start: 6200, dur: 2100 },
+            { text: 'वेखेगी मैनू ते सोचेगी क्या तू', start: 8400, dur: 2100 },
+            { text: 'मिट्टी दा बंदा मैं, तू ता परी', start: 10600, dur: 2100 },
+            { text: 'इश्क़े दी गलियां च खोया ऐ दिल वे', start: 13000, dur: 2300 },
+            { text: 'आस लगाये की जाए तू मिल वे', start: 15400, dur: 2100 },
+            { text: 'कोल तेरे मैनू आं दे सोहणी', start: 17600, dur: 2100 },
+            { text: 'करां मैं कितने जतन ओ सोहणी', start: 19800, dur: 2200 },
+        ];
+
+        /* -------------------------------------------------------
+           BUILD PARTICLES
+        ------------------------------------------------------- */
+        const pCont = document.getElementById('particles');
+        const EMOJ = ['💙', '💖', '✨', '💫', '🌸', '💕'];
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.textContent = EMOJ[i % EMOJ.length];
+            p.style.cssText = `left:${Math.random() * 100}vw;bottom:${8 + Math.random() * 35}vh;
+    --dur:${5 + Math.random() * 5}s;--delay:${Math.random() * 9}s;
+    font-size:${9 + Math.random() * 11}px;`;
+            pCont.appendChild(p);
+        }
+
+        /* -------------------------------------------------------
+           BUILD CODE EDITOR
+        ------------------------------------------------------- */
+        const gutterEl = document.getElementById('gutter');
+        const linesEl = document.getElementById('lines');
+        const activeEl = document.getElementById('activeLine');
+        const lineEls = [], numEls = [];
+
+        CODE_LINES.forEach((line, idx) => {
+            const num = document.createElement('div');
+            num.className = 'line-num';
+            num.textContent = idx + 1;
+            gutterEl.appendChild(num);
+            numEls.push(num);
+
+            const row = document.createElement('div');
+            row.className = 'code-line';
+            linesEl.appendChild(row);
+            lineEls.push(row);
+        });
+
+        function setActive(idx) {
+            activeEl.style.top = (idx * 24 + 12) + 'px';
+            numEls.forEach((n, i) => n.classList.toggle('active', i === idx));
+        }
+        setActive(0);
+
+        /* typewriter */
+        function typeTokens(rowEl, tokens, done) {
+            rowEl.classList.add('visible');
+            if (!tokens.length) { done && done(); return; }
+            if (!tokens.map(t => t.v).join('').length) { done && done(); return; }
+
+            const spans = tokens.map(t => {
+                const s = document.createElement('span');
+                s.className = t.t; rowEl.appendChild(s); return { s, text: t.v };
+            });
+            const cur = document.createElement('span');
+            cur.className = 'cursor'; rowEl.appendChild(cur);
+
+            let ti = 0, ci = 0;
+            function next() {
+                if (ti >= spans.length) { rowEl.removeChild(cur); done && done(); return; }
+                const tok = spans[ti];
+                if (ci < tok.text.length) { tok.s.textContent += tok.text[ci++]; }
+                else { ti++; ci = 0; next(); return; }
+                setTimeout(next, 26 + Math.random() * 14 - 7);
+            }
+            next();
+        }
+
+        CODE_LINES.forEach((line, idx) => {
+            setTimeout(() => {
+                setActive(idx);
+                typeTokens(lineEls[idx], line.tokens, () => {
+                    if (line.final) {
+                        lineEls[idx].style.textShadow = '0 0 18px rgba(247,120,186,.8), 0 0 40px rgba(247,120,186,.3)';
+                        setTimeout(() => document.getElementById('fade-out').classList.add('active'), 4000);
+                    }
+                });
+            }, line.delay);
+        });
+
+        /* -------------------------------------------------------
+           BUILD LYRICS PANEL
+        ------------------------------------------------------- */
+        const lyricRowsEl = document.getElementById('lyricRows');
+        const lyricEls = [];
+
+        LYRICS.forEach((lyric, idx) => {
+            const row = document.createElement('div');
+            row.className = 'lyric-row';
+            row.innerHTML = `
+    <div class="lyric-num">${idx + 1}</div>
+    <div class="lyric-bar"></div>
+    <div class="lyric-text" id="lt${idx}">${lyric.text}</div>
+    <div class="lyric-progress"><div class="lyric-progress-fill" id="lpf${idx}"></div></div>
+  `;
+            lyricRowsEl.appendChild(row);
+            lyricEls.push(row);
+        });
+
+        /* Animate lyrics */
+        LYRICS.forEach((lyric, idx) => {
+            /* appear */
+            setTimeout(() => {
+                lyricEls[idx].classList.add('visible');
+            }, Math.max(0, lyric.start - 500));
+
+            /* activate (glow + progress) */
+            setTimeout(() => {
+                /* de-activate previous */
+                if (idx > 0) lyricEls[idx - 1].classList.remove('active-lyric');
+                if (idx > 0) lyricEls[idx - 1].classList.add('done-lyric');
+
+                lyricEls[idx].classList.add('active-lyric');
+
+                /* run progress bar */
+                const fill = document.getElementById(`lpf${idx}`);
+                fill.style.transition = `width ${lyric.dur}ms linear`;
+                requestAnimationFrame(() => { fill.style.width = '100%'; });
+
+                /* scroll to keep active row in view */
+                lyricEls[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            }, lyric.start);
+
+            /* done */
+            setTimeout(() => {
+                lyricEls[idx].classList.remove('active-lyric');
+                lyricEls[idx].classList.add('done-lyric');
+            }, lyric.start + lyric.dur + 200);
+        });
+
+        /* -------------------------------------------------------
+           GLOW PULSE on keyboard press
+        ------------------------------------------------------- */
+        const editor = document.getElementById('editor');
+        let gt;
+        document.addEventListener('keydown', () => {
+            editor.style.boxShadow = `0 0 0 1px rgba(48,54,61,.4),0 8px 60px rgba(0,0,0,.9),
+    0 0 60px rgba(247,120,186,.22),0 0 100px rgba(88,166,255,.12)`;
+            clearTimeout(gt);
+            gt = setTimeout(() => editor.style.boxShadow = '', 600);
+        });
+    </script>
+</body>
+
+</html>

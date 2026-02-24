@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>India T20 – Relive & Predict 🏏🔥</title>
+    <meta name="description"
+        content="Relive Suryakumar Yadav's iconic boundary catch from the 2024 T20 World Cup Final and predict India's 1st innings score in the Super 8 clash!" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;900&family=Righteous&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════
+       SCENE 1 – Flashback Hook
+  ═══════════════════════════════════════════ -->
+    <section id="scene1" class="scene active">
+        <div class="scene1-bg">
+            <!-- Video placeholder – user can drop their .mp4 here -->
+            <div class="video-wrapper" id="videoWrapper">
+                <video id="heroVideo" autoplay muted loop playsinline>
+                    <source src="Suryakumar_catch.mp4" type="video/mp4" />
+                </video>
+                <!-- Canvas fallback shown only if video fails to load -->
+                <div class="video-fallback" id="videoFallback" style="display:none;">
+                    <canvas id="catchCanvas"></canvas>
+                    <div class="slow-mo-badge">SLOW‑MO</div>
+                </div>
+            </div>
+            <div class="scene1-overlay"></div>
+        </div>
+
+        <div class="scene1-content">
+            <div class="hook-line" id="hookLine">Stop scrolling if you remember this catch 😭🔥</div>
+            <div class="glove-icon" id="gloveIcon">🧤</div>
+            <div class="hook-text" id="hookText">
+                <span class="word">Remember</span>
+                <span class="word">THIS</span>
+                <span class="word">moment?</span>
+                <span class="emoji">🧤🔥</span>
+            </div>
+            <div class="crowd-roar" id="crowdRoar">📣 CROWD ROARING…</div>
+            <button class="btn-next pulse" id="btn1to2">Relive 2024 🏆</button>
+        </div>
+
+        <!-- Floating particles -->
+        <div class="particles" id="particles1"></div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+       SCENE 2 – Emotional Reminder
+  ═══════════════════════════════════════════ -->
+    <section id="scene2" class="scene">
+        <div class="scene2-bg"></div>
+
+        <div class="scene2-content">
+            <div class="flag-row">
+                <span class="flag" id="flag1">🇮🇳</span>
+                <span class="vs-text">VS</span>
+                <span class="flag" id="flag2">🇿🇦</span>
+            </div>
+
+            <div class="big-label" id="finalLabel">2024 T20 WORLD CUP FINAL</div>
+            <div class="sub-label" id="subLabel">India vs South Africa</div>
+
+            <div class="heartbeat-card" id="heartbeatCard">
+                <div class="heartline"></div>
+                <div class="catch-text">One Catch. One Trophy. 💙</div>
+            </div>
+
+            <div class="sky-text" id="skyText">Suryakumar took a catch the world will never forget…</div>
+
+            <button class="btn-next glow-blue" id="btn2to3">Now — Super 8 Awaits ⚡</button>
+        </div>
+
+        <div class="particles" id="particles2"></div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+       SCENE 3 – Present Match Hype
+  ═══════════════════════════════════════════ -->
+    <section id="scene3" class="scene">
+        <div class="scene3-bg"></div>
+
+        <div class="scene3-content">
+            <div class="transition-text" id="transText">And now…</div>
+            <div class="super8-badge" id="super8Badge">SUPER 8 🔥</div>
+            <div class="hype-text" id="hypeText">
+                <span>India is</span>
+                <span class="highlight">BACK 👀</span>
+            </div>
+
+            <div class="shake-container" id="shakeContainer">
+                <div class="before7">Before 7 PM…</div>
+                <div class="before7-sub">make your move</div>
+            </div>
+
+            <button class="btn-next flame-btn" id="btn3to4">Predict Now 📊</button>
+        </div>
+
+        <canvas id="fireCanvas" class="fire-canvas"></canvas>
+        <div class="particles" id="particles3"></div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+       SCENE 4 – Prediction / Engagement
+  ═══════════════════════════════════════════ -->
+    <section id="scene4" class="scene">
+        <div class="scene4-bg"></div>
+
+        <div class="scene4-content">
+            <div class="predict-title">
+                <span class="predict-icon">📊</span>
+                Predict India's 1st Innings Score
+            </div>
+            <div class="predict-subtitle">Drop your prediction before 7 PM 🕖</div>
+
+            <!-- Countdown Timer -->
+            <div class="countdown-wrap">
+                <div class="countdown-label">Prediction closes in</div>
+                <div class="countdown-clock" id="countdown">
+                    <div class="time-block"><span id="ch">00</span><label>HRS</label></div>
+                    <div class="colon">:</div>
+                    <div class="time-block"><span id="cm">00</span><label>MIN</label></div>
+                    <div class="colon">:</div>
+                    <div class="time-block"><span id="cs">00</span><label>SEC</label></div>
+                </div>
+            </div>
+
+            <!-- Score slider + input -->
+            <div class="score-input-wrap">
+                <label class="score-label">Your predicted score:</label>
+                <div class="slider-row">
+                    <span class="slider-min">100</span>
+                    <input type="range" id="scoreSlider" min="100" max="220" value="160" />
+                    <span class="slider-max">220</span>
+                </div>
+                <div class="score-display" id="scoreDisplay">160</div>
+
+                <input type="number" id="nameInput" class="name-input" placeholder="Your name (optional)" min="1"
+                    max="999" />
+            </div>
+
+            <button class="btn-predict" id="btnPredict">
+                Comment Your Score NOW 💙
+            </button>
+            <div class="shoutout-hint">Closest prediction gets a shoutout 😏</div>
+        </div>
+
+        <div class="particles" id="particles4"></div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+       SCENE 5 – CTA / Thank You
+  ═══════════════════════════════════════════ -->
+    <section id="scene5" class="scene">
+        <canvas id="tricolorCanvas"></canvas>
+        <div class="scene5-content">
+            <div class="tricolor-ring" id="tricolorRing">🇮🇳</div>
+            <div class="submitted-score" id="submittedScore">Your Prediction: <strong id="finalScore">—</strong></div>
+            <div class="thanks-text" id="thanksText">
+                <span>May the best</span><br />
+                <span class="hl">predictor</span>
+                <span>win 🏆</span>
+            </div>
+            <div class="share-row">
+                <button class="btn-share" id="btnShare">📤 Share Your Pick</button>
+                <button class="btn-restart" id="btnRestart">🔁 Watch Again</button>
+            </div>
+            <div class="shoutout-badge" id="shoutoutBadge">
+                🎯 Closest to actual score gets featured!
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+       GLOBAL NAV DOTS
+  ═══════════════════════════════════════════ -->
+    <nav class="scene-dots" id="sceneDots">
+        <button class="dot active" data-scene="1" title="Scene 1"></button>
+        <button class="dot" data-scene="2" title="Scene 2"></button>
+        <button class="dot" data-scene="3" title="Scene 3"></button>
+        <button class="dot" data-scene="4" title="Scene 4"></button>
+        <button class="dot" data-scene="5" title="Scene 5"></button>
+    </nav>
+
+    <!-- Global audio indicator -->
+    <button class="audio-btn" id="audioBtn" title="Toggle audio">🔇</button>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

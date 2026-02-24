@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Holi 🌈 – Festival of Colors</title>
+    <meta name="description"
+        content="Wishing you a colourful, joyful Holi! Personalised Holi greeting with cinematic balloon jumpscare." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800;900&family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="jumpscare.css" />
+    <link rel="stylesheet" href="video-section.css" />
+</head>
+
+<body>
+
+    <!-- ══════════════════════════════════════════════════════
+     GLOBAL FLOATING DECORATIONS (always visible per section)
+══════════════════════════════════════════════════════ -->
+
+    <!-- Floating Balloons (decorative) -->
+    <div class="float-balloon fb1" aria-hidden="true">
+        <svg viewBox="0 0 60 80" width="60">
+            <ellipse cx="30" cy="32" rx="28" ry="30" fill="#FF3CAC" />
+            <ellipse cx="22" cy="20" rx="9" ry="13" fill="rgba(255,255,255,0.3)" transform="rotate(-20 22 20)" />
+            <path d="M30 62 Q32 72 30 76 Q28 72 30 62" fill="#c0236b" />
+            <line x1="30" y1="76" x2="28" y2="92" stroke="#c0236b" stroke-width="1.5" />
+        </svg>
+    </div>
+    <div class="float-balloon fb2" aria-hidden="true">
+        <svg viewBox="0 0 60 80" width="52">
+            <ellipse cx="30" cy="32" rx="28" ry="30" fill="#F7B731" />
+            <ellipse cx="22" cy="20" rx="9" ry="13" fill="rgba(255,255,255,0.3)" transform="rotate(-20 22 20)" />
+            <path d="M30 62 Q32 72 30 76 Q28 72 30 62" fill="#c07800" />
+            <line x1="30" y1="76" x2="32" y2="92" stroke="#c07800" stroke-width="1.5" />
+        </svg>
+    </div>
+    <div class="float-balloon fb3" aria-hidden="true">
+        <svg viewBox="0 0 60 80" width="48">
+            <ellipse cx="30" cy="32" rx="28" ry="30" fill="#00C9FF" />
+            <ellipse cx="22" cy="20" rx="9" ry="13" fill="rgba(255,255,255,0.3)" transform="rotate(-20 22 20)" />
+            <path d="M30 62 Q32 72 30 76 Q28 72 30 62" fill="#0070aa" />
+            <line x1="30" y1="76" x2="29" y2="92" stroke="#0070aa" stroke-width="1.5" />
+        </svg>
+    </div>
+    <div class="float-balloon fb4" aria-hidden="true">
+        <svg viewBox="0 0 60 80" width="55">
+            <ellipse cx="30" cy="32" rx="28" ry="30" fill="#26de81" />
+            <ellipse cx="22" cy="20" rx="9" ry="13" fill="rgba(255,255,255,0.3)" transform="rotate(-20 22 20)" />
+            <path d="M30 62 Q32 72 30 76 Q28 72 30 62" fill="#0a8040" />
+            <line x1="30" y1="76" x2="31" y2="92" stroke="#0a8040" stroke-width="1.5" />
+        </svg>
+    </div>
+    <div class="float-balloon fb5" aria-hidden="true">
+        <svg viewBox="0 0 60 80" width="50">
+            <ellipse cx="30" cy="32" rx="28" ry="30" fill="#FF5B5B" />
+            <ellipse cx="22" cy="20" rx="9" ry="13" fill="rgba(255,255,255,0.3)" transform="rotate(-20 22 20)" />
+            <path d="M30 62 Q32 72 30 76 Q28 72 30 62" fill="#aa0000" />
+            <line x1="30" y1="76" x2="30" y2="92" stroke="#aa0000" stroke-width="1.5" />
+        </svg>
+    </div>
+    <div class="float-balloon fb6" aria-hidden="true">
+        <svg viewBox="0 0 60 80" width="46">
+            <ellipse cx="30" cy="32" rx="28" ry="30" fill="#8B2FC9" />
+            <ellipse cx="22" cy="20" rx="9" ry="13" fill="rgba(255,255,255,0.3)" transform="rotate(-20 22 20)" />
+            <path d="M30 62 Q32 72 30 76 Q28 72 30 62" fill="#4a0a80" />
+            <line x1="30" y1="76" x2="29" y2="92" stroke="#4a0a80" stroke-width="1.5" />
+        </svg>
+    </div>
+
+    <!-- Floating rang (powder) puffs -->
+    <div class="rang-puff rp1"></div>
+    <div class="rang-puff rp2"></div>
+    <div class="rang-puff rp3"></div>
+    <div class="rang-puff rp4"></div>
+    <div class="rang-puff rp5"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     SECTION 1 – NAME INPUT
+═══════════════════════════════════════════════════════════ -->
+    <section id="section-input" class="section active">
+        <canvas id="particle-canvas"></canvas>
+
+        <!-- Ambient glow orbs -->
+        <div class="glow-orb orb1"></div>
+        <div class="glow-orb orb2"></div>
+        <div class="glow-orb orb3"></div>
+
+        <!-- Floating pichkari decoration in input scene -->
+        <div class="deco-pichkari left-pichkari" aria-hidden="true">
+            <svg viewBox="0 0 120 60" width="110" xmlns="http://www.w3.org/2000/svg">
+                <!-- Handle -->
+                <rect x="5" y="26" width="55" height="10" rx="5" fill="#e84393" />
+                <!-- Trigger guard -->
+                <path d="M 35 36 Q 38 48 45 48 Q 52 48 55 36" fill="none" stroke="#c0236b" stroke-width="3"
+                    fill-opacity="0" />
+                <!-- Barrel -->
+                <rect x="58" y="22" width="55" height="18" rx="8" fill="#FF3CAC" />
+                <!-- Barrel tip nozzle -->
+                <rect x="110" y="18" width="10" height="26" rx="4" fill="#c0236b" />
+                <!-- Water tank -->
+                <ellipse cx="28" cy="22" rx="20" ry="14" fill="#00C9FF" opacity="0.85" />
+                <ellipse cx="22" cy="17" rx="7" ry="5" fill="rgba(255,255,255,0.4)" />
+                <!-- Water spray from tip -->
+                <ellipse cx="122" cy="31" rx="6" ry="3" fill="#00C9FF" opacity="0.7" />
+                <circle cx="130" cy="25" r="4" fill="#00C9FF" opacity="0.6" />
+                <circle cx="136" cy="30" r="3" fill="#26de81" opacity="0.6" />
+                <circle cx="132" cy="36" r="3.5" fill="#00C9FF" opacity="0.5" />
+                <circle cx="139" cy="22" r="2.5" fill="#FF3CAC" opacity="0.5" />
+            </svg>
+        </div>
+
+        <div class="deco-pichkari right-pichkari" aria-hidden="true">
+            <svg viewBox="0 0 120 60" width="100" xmlns="http://www.w3.org/2000/svg" style="transform:scaleX(-1)">
+                <rect x="5" y="26" width="55" height="10" rx="5" fill="#F7B731" />
+                <path d="M 35 36 Q 38 48 45 48 Q 52 48 55 36" fill="none" stroke="#c07800" stroke-width="3"
+                    fill-opacity="0" />
+                <rect x="58" y="22" width="55" height="18" rx="8" fill="#FF9F43" />
+                <rect x="110" y="18" width="10" height="26" rx="4" fill="#c07800" />
+                <ellipse cx="28" cy="22" rx="20" ry="14" fill="#FF5B5B" opacity="0.85" />
+                <ellipse cx="22" cy="17" rx="7" ry="5" fill="rgba(255,255,255,0.4)" />
+                <ellipse cx="122" cy="31" rx="6" ry="3" fill="#FF5B5B" opacity="0.7" />
+                <circle cx="130" cy="25" r="4" fill="#FF5B5B" opacity="0.6" />
+                <circle cx="136" cy="30" r="3" fill="#F7B731" opacity="0.6" />
+                <circle cx="132" cy="36" r="3.5" fill="#FF5B5B" opacity="0.5" />
+                <circle cx="139" cy="22" r="2.5" fill="#26de81" opacity="0.5" />
+            </svg>
+        </div>
+
+        <!-- Floating water balloons in input scene -->
+        <div class="scene-balloon sb1" aria-hidden="true">
+            <svg viewBox="0 0 50 65" width="44">
+                <ellipse cx="25" cy="27" rx="23" ry="25" fill="#FF3CAC" />
+                <ellipse cx="18" cy="17" rx="8" ry="11" fill="rgba(255,255,255,0.28)" transform="rotate(-15 18 17)" />
+                <path d="M25 52 Q27 60 25 63 Q23 60 25 52" fill="#c0236b" />
+            </svg>
+        </div>
+        <div class="scene-balloon sb2" aria-hidden="true">
+            <svg viewBox="0 0 50 65" width="38">
+                <ellipse cx="25" cy="27" rx="23" ry="25" fill="#26de81" />
+                <ellipse cx="18" cy="17" rx="8" ry="11" fill="rgba(255,255,255,0.28)" transform="rotate(-15 18 17)" />
+                <path d="M25 52 Q27 60 25 63 Q23 60 25 52" fill="#0a8040" />
+            </svg>
+        </div>
+        <div class="scene-balloon sb3" aria-hidden="true">
+            <svg viewBox="0 0 50 65" width="42">
+                <ellipse cx="25" cy="27" rx="23" ry="25" fill="#00C9FF" />
+                <ellipse cx="18" cy="17" rx="8" ry="11" fill="rgba(255,255,255,0.28)" transform="rotate(-15 18 17)" />
+                <path d="M25 52 Q27 60 25 63 Q23 60 25 52" fill="#0070aa" />
+            </svg>
+        </div>
+
+        <div class="input-card glass-card">
+            <div class="holi-badge">🎨 Holi 2026</div>
+
+            <h1 class="input-heading">
+                Is Holi Kis Naam Ko<br />
+                <span class="accent-text">Rang Lagana Hai?</span>
+                <span class="emoji-bounce">😏</span>
+            </h1>
+
+            <p class="input-subtext">Naam daalo aur dekhte hain kya hoga…</p>
+
+            <div class="input-wrapper">
+                <input type="text" id="name-input" class="name-input" placeholder="Apna Naam Likho..." maxlength="20"
+                    autocomplete="off" spellcheck="false" />
+                <div class="input-glow-bar"></div>
+            </div>
+
+            <button id="start-btn" class="start-btn" onclick="startHoli()">
+                <span class="btn-text">Start Holi 🎨</span>
+                <div class="btn-ripple"></div>
+            </button>
+
+            <p class="disclaimer">⚠️ Darr mat… sirf rang hai!</p>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     SECTION 2 – HOLI AVATAR CINEMATIC ENTRY
+═══════════════════════════════════════════════════════════ -->
+    <section id="section-avatar" class="section">
+        <div class="holi-street-bg">
+            <div class="sky-gradient"></div>
+            <!-- Buildings silhouette -->
+            <div class="building b1"></div>
+            <div class="building b2"></div>
+            <div class="building b3"></div>
+            <div class="building b4"></div>
+            <!-- banners/flags -->
+            <div class="holi-banner ban1">🎉 HOLI HAI 🎉</div>
+            <div class="holi-banner ban2">🌈 BURA NA MANO 🌈</div>
+
+            <!-- Smoke layers -->
+            <div class="smoke-layer smoke1"></div>
+            <div class="smoke-layer smoke2"></div>
+            <div class="smoke-layer smoke3"></div>
+            <div class="smoke-layer smoke4"></div>
+            <!-- Ground -->
+            <div class="street-ground"></div>
+            <!-- Color powder splashes on ground -->
+            <div class="ground-splash gs1"></div>
+            <div class="ground-splash gs2"></div>
+            <div class="ground-splash gs3"></div>
+            <div class="ground-splash gs4"></div>
+            <div class="ground-splash gs5"></div>
+        </div>
+
+        <!-- Ambient scene balloons -->
+        <div class="scene-balloon sb-a1" aria-hidden="true"><svg viewBox="0 0 50 65" width="40">
+                <ellipse cx="25" cy="27" rx="23" ry="25" fill="#F7B731" />
+                <ellipse cx="18" cy="17" rx="8" ry="11" fill="rgba(255,255,255,0.28)" transform="rotate(-15 18 17)" />
+                <path d="M25 52 Q27 60 25 63 Q23 60 25 52" fill="#c07800" />
+            </svg></div>
+        <div class="scene-balloon sb-a2" aria-hidden="true"><svg viewBox="0 0 50 65" width="36">
+                <ellipse cx="25" cy="27" rx="23" ry="25" fill="#FF5B5B" />
+                <ellipse cx="18" cy="17" rx="8" ry="11" fill="rgba(255,255,255,0.28)" transform="rotate(-15 18 17)" />
+                <path d="M25 52 Q27 60 25 63 Q23 60 25 52" fill="#900" />
+            </svg></div>
+        <div class="scene-balloon sb-a3" aria-hidden="true"><svg viewBox="0 0 50 65" width="44">
+                <ellipse cx="25" cy="27" rx="23" ry="25" fill="#8B2FC9" />
+                <ellipse cx="18" cy="17" rx="8" ry="11" fill="rgba(255,255,255,0.28)" transform="rotate(-15 18 17)" />
+                <path d="M25 52 Q27 60 25 63 Q23 60 25 52" fill="#4a1080" />
+            </svg></div>
+
+        <!-- Avatar Stage -->
+        <div class="avatar-stage" id="avatar-stage">
+            <div class="avatar-container" id="avatar-container">
+
+                <!-- ══════════════════════════════════════
+           ENHANCED HOLI BOY AVATAR SVG
+      ══════════════════════════════════════ -->
+                <svg id="holi-avatar" class="holi-boy-svg" viewBox="0 0 220 370" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="balloonGrad" cx="35%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#ff80d5" />
+                            <stop offset="100%" stop-color="#c0236b" />
+                        </radialGradient>
+                        <radialGradient id="skinGrad" cx="40%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#ffd4c2" />
+                            <stop offset="100%" stop-color="#FDBCB4" />
+                        </radialGradient>
+                        <filter id="avatarGlow">
+                            <feGaussianBlur stdDeviation="3" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                        <linearGradient id="kurta" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="100%" stop-color="#f0f0f0" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Shadow -->
+                    <ellipse cx="110" cy="360" rx="55" ry="10" fill="rgba(0,0,0,0.25)" />
+
+                    <!-- ── LEGS ── -->
+                    <rect x="68" y="272" width="34" height="75" rx="14" fill="white" />
+                    <rect x="118" y="272" width="34" height="75" rx="14" fill="white" />
+                    <!-- Leg color splashes -->
+                    <rect x="68" y="272" width="34" height="75" rx="14" fill="#FF3CAC" opacity="0.18" />
+                    <rect x="118" y="272" width="34" height="75" rx="14" fill="#00C9FF" opacity="0.18" />
+                    <!-- Kurta bottom -->
+                    <path d="M60 272 Q65 295 68 300 L152 300 Q155 295 160 272 Z" fill="#f7f7f7" opacity="0.7" />
+
+                    <!-- ── SHOES ── -->
+                    <ellipse cx="85" cy="347" rx="23" ry="10" fill="#2c2c3e" />
+                    <ellipse cx="135" cy="347" rx="23" ry="10" fill="#2c2c3e" />
+                    <!-- Shoe highlight -->
+                    <ellipse cx="79" cy="343" rx="9" ry="4" fill="rgba(255,255,255,0.15)" />
+                    <ellipse cx="129" cy="343" rx="9" ry="4" fill="rgba(255,255,255,0.15)" />
+
+                    <!-- ── BODY / KURTA ── -->
+                    <rect x="58" y="158" width="104" height="120" rx="22" fill="url(#kurta)" />
+                    <!-- Kurta collar -->
+                    <path d="M95 158 Q110 170 125 158 L128 145 Q110 155 92 145 Z" fill="#eee" />
+                    <!-- Color splashes on kurta -->
+                    <ellipse cx="82" cy="178" rx="22" ry="14" fill="#FF3CAC" opacity="0.88" />
+                    <ellipse cx="118" cy="192" rx="17" ry="12" fill="#00C9FF" opacity="0.88" />
+                    <ellipse cx="95" cy="215" rx="20" ry="13" fill="#F7B731" opacity="0.88" />
+                    <ellipse cx="128" cy="228" rx="15" ry="10" fill="#26de81" opacity="0.88" />
+                    <ellipse cx="72" cy="235" rx="13" ry="9" fill="#FF5B5B" opacity="0.8" />
+                    <ellipse cx="148" cy="208" rx="11" ry="8" fill="#8B2FC9" opacity="0.75" />
+                    <ellipse cx="105" cy="255" rx="14" ry="8" fill="#FF9F43" opacity="0.7" />
+                    <!-- Kurta buttons -->
+                    <circle cx="110" cy="168" r="3" fill="#ddd" />
+                    <circle cx="110" cy="182" r="3" fill="#ddd" />
+                    <circle cx="110" cy="196" r="3" fill="#ddd" />
+
+                    <!-- ── NECK ── -->
+                    <rect x="95" y="142" width="30" height="22" rx="9" fill="url(#skinGrad)" />
+
+                    <!-- ── HEAD ── -->
+                    <ellipse cx="110" cy="112" rx="50" ry="48" fill="url(#skinGrad)" />
+
+                    <!-- ── HAIR ── -->
+                    <ellipse cx="110" cy="72" rx="50" ry="26" fill="#1a0a05" />
+                    <ellipse cx="63" cy="98" rx="15" ry="22" fill="#1a0a05" />
+                    <ellipse cx="157" cy="98" rx="15" ry="22" fill="#1a0a05" />
+                    <!-- Hair highlight -->
+                    <ellipse cx="95" cy="68" rx="18" ry="8" fill="rgba(255,255,255,0.1)" />
+                    <!-- Spiky tuft -->
+                    <ellipse cx="110" cy="60" rx="12" ry="8" fill="#1a0a05" />
+                    <path d="M 100 60 Q 110 45 120 60" fill="#1a0a05" />
+
+                    <!-- ── EARS ── -->
+                    <ellipse cx="61" cy="120" rx="12" ry="16" fill="url(#skinGrad)" />
+                    <ellipse cx="159" cy="120" rx="12" ry="16" fill="url(#skinGrad)" />
+                    <ellipse cx="61" cy="120" rx="7" ry="10" fill="#f0a898" />
+                    <ellipse cx="159" cy="120" rx="7" ry="10" fill="#f0a898" />
+
+                    <!-- ── SUNGLASSES ── -->
+                    <rect x="68" y="105" width="36" height="22" rx="11" fill="#1a1a2e" stroke="#F7B731"
+                        stroke-width="3" />
+                    <rect x="116" y="105" width="36" height="22" rx="11" fill="#1a1a2e" stroke="#F7B731"
+                        stroke-width="3" />
+                    <line x1="104" y1="116" x2="116" y2="116" stroke="#F7B731" stroke-width="3" />
+                    <!-- Bridge wings -->
+                    <line x1="60" y1="113" x2="68" y2="116" stroke="#F7B731" stroke-width="2.5" />
+                    <line x1="160" y1="113" x2="152" y2="116" stroke="#F7B731" stroke-width="2.5" />
+                    <!-- Lens gradient -->
+                    <ellipse cx="83" cy="112" rx="8" ry="6" fill="#2d2d6b" opacity="0.9" />
+                    <ellipse cx="131" cy="112" rx="8" ry="6" fill="#2d2d6b" opacity="0.9" />
+                    <!-- Lens shine -->
+                    <circle cx="76" cy="109" r="3" fill="white" opacity="0.45" />
+                    <circle cx="124" cy="109" r="3" fill="white" opacity="0.45" />
+                    <circle cx="80" cy="108" r="1.2" fill="white" opacity="0.6" />
+                    <circle cx="128" cy="108" r="1.2" fill="white" opacity="0.6" />
+
+                    <!-- ── NOSE ── -->
+                    <ellipse cx="110" cy="133" rx="6" ry="4" fill="#f0a898" />
+                    <circle cx="107" cy="134" r="2" fill="#e89888" />
+                    <circle cx="113" cy="134" r="2" fill="#e89888" />
+
+                    <!-- ── MOUTH (mischievous grin) ── -->
+                    <path d="M 94 148 Q 110 164 126 148" stroke="#c0392b" stroke-width="3" fill="none"
+                        stroke-linecap="round" />
+                    <path d="M 96 148 Q 110 156 124 148" fill="#ff6b6b" opacity="0.5" />
+                    <!-- Teeth -->
+                    <rect x="102" y="148" width="8" height="6" rx="2" fill="white" />
+                    <rect x="111" y="148" width="8" height="6" rx="2" fill="white" />
+
+                    <!-- Color splash on face -->
+                    <ellipse cx="72" cy="105" rx="11" ry="7" fill="#26de81" opacity="0.75" />
+                    <ellipse cx="146" cy="98" rx="10" ry="6" fill="#00C9FF" opacity="0.75" />
+                    <ellipse cx="110" cy="72" rx="14" ry="6" fill="#FF5B5B" opacity="0.65" />
+                    <circle cx="130" cy="140" r="6" fill="#F7B731" opacity="0.6" />
+                    <circle cx="88" cy="138" r="5" fill="#FF3CAC" opacity="0.55" />
+
+                    <!-- ── RIGHT ARM (raised, holding pichkari) ── -->
+                    <!-- Upper arm -->
+                    <rect x="158" y="158" width="26" height="55" rx="13" fill="url(#skinGrad)"
+                        transform="rotate(-40 158 158)" />
+                    <!-- Forearm -->
+                    <rect x="178" y="120" width="24" height="50" rx="12" fill="url(#skinGrad)"
+                        transform="rotate(-15 178 120)" />
+                    <!-- Hand -->
+                    <circle cx="195" cy="95" r="16" fill="url(#skinGrad)" />
+                    <!-- Fingers hint -->
+                    <ellipse cx="200" cy="84" rx="5" ry="9" fill="url(#skinGrad)" />
+                    <ellipse cx="207" cy="87" rx="4" ry="8" fill="url(#skinGrad)" transform="rotate(10 207 87)" />
+
+                    <!-- ── PICHKARI (water gun) – held by avatar ── -->
+                    <!-- Tank -->
+                    <ellipse cx="205" cy="80" rx="22" ry="14" fill="#00C9FF" />
+                    <ellipse cx="197" cy="73" rx="8" ry="6" fill="rgba(255,255,255,0.4)" />
+                    <!-- Barrel -->
+                    <rect x="212" y="75" width="50" height="12" rx="6" fill="#0090d0" />
+                    <!-- Grip -->
+                    <rect x="210" y="86" width="14" height="20" rx="5" fill="#007caa" />
+                    <!-- Trigger -->
+                    <path d="M 216 98 Q 219 108 224 108 Q 229 108 231 98" fill="none" stroke="#005a80"
+                        stroke-width="2.5" />
+                    <!-- Nozzle tip -->
+                    <rect x="260" y="72" width="12" height="18" rx="4" fill="#005a80" />
+                    <!-- Water spray particles from pichkari -->
+                    <circle cx="278" cy="74" r="5" fill="#00C9FF" opacity="0.8" />
+                    <circle cx="286" cy="68" r="4" fill="#26de81" opacity="0.7" />
+                    <circle cx="292" cy="77" r="3.5" fill="#00C9FF" opacity="0.65" />
+                    <circle cx="283" cy="80" r="3" fill="#FF3CAC" opacity="0.6" />
+                    <circle cx="295" cy="65" r="3" fill="#F7B731" opacity="0.6" />
+                    <circle cx="299" cy="73" r="2.5" fill="#00C9FF" opacity="0.55" />
+                    <!-- Water arc/stream from pichkari -->
+                    <path d="M 272 78 Q 285 60 305 75" stroke="#00C9FF" stroke-width="4" fill="none"
+                        stroke-linecap="round" opacity="0.7" />
+                    <path d="M 272 78 Q 290 72 308 80" stroke="#26de81" stroke-width="3" fill="none"
+                        stroke-linecap="round" opacity="0.5" />
+
+                    <!-- ── LEFT ARM (casual, up) ── -->
+                    <rect x="28" y="165" width="26" height="55" rx="13" fill="url(#skinGrad)"
+                        transform="rotate(35 28 165)" />
+                    <rect x="15" y="195" width="24" height="50" rx="12" fill="url(#skinGrad)"
+                        transform="rotate(15 15 195)" />
+                    <!-- Left hand holding water balloon -->
+                    <circle cx="10" cy="240" r="15" fill="url(#skinGrad)" />
+                    <!-- Water balloon held in left hand -->
+                    <ellipse cx="8" cy="215" rx="20" ry="23" fill="#F7B731" />
+                    <ellipse cx="2" cy="205" rx="7" ry="10" fill="rgba(255,255,255,0.3)"
+                        transform="rotate(-20 2 205)" />
+                    <path d="M8 238 Q10 245 8 248 Q6 245 8 238" fill="#c07800" />
+
+                    <!-- ── WATER BALLOON (in right area, being thrown) ── -->
+                    <ellipse cx="215" cy="55" rx="24" ry="27" fill="url(#balloonGrad)" />
+                    <path d="M215 82 Q217 90 215 93 Q213 90 215 82" fill="#c0236b" />
+                    <ellipse cx="206" cy="44" rx="8" ry="11" fill="white" opacity="0.3"
+                        transform="rotate(-20 206 44)" />
+                </svg>
+
+                <!-- Speech bubble -->
+                <div class="speech-bubble" id="speech-bubble">
+                    <span id="speech-text">Pakad <strong id="speech-name"></strong> 😜</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating rang powder puff clouds in avatar scene -->
+        <div class="avatar-rang ar1"></div>
+        <div class="avatar-rang ar2"></div>
+        <div class="avatar-rang ar3"></div>
+        <div class="avatar-rang ar4"></div>
+
+        <!-- Scene HUD -->
+        <div class="scene-hud" id="scene-hud">
+            <div class="hud-tag">🎯 Ruk jao…!</div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     SECTION 2.5 – CINEMATIC VIDEO PLAYER
+═══════════════════════════════════════════════════════════ -->
+    <section id="section-video" class="section">
+        <canvas id="video-particle-canvas"></canvas>
+
+        <!-- Floating smoke rings -->
+        <div class="vid-smoke vs1"></div>
+        <div class="vid-smoke vs2"></div>
+        <div class="vid-smoke vs3"></div>
+        <div class="vid-smoke vs4"></div>
+        <div class="vid-smoke vs5"></div>
+        <div class="vid-smoke vs6"></div>
+
+        <!-- Glow orbs ambient -->
+        <div class="vid-orb vorb1"></div>
+        <div class="vid-orb vorb2"></div>
+        <div class="vid-orb vorb3"></div>
+
+        <div class="video-wrapper">
+            <!-- Greeting header -->
+            <div class="video-header">
+                <div class="vid-badge">🎬 Holi Special</div>
+                <h2 class="vid-greeting-text" id="vid-greeting-text">Dekho <span class="vid-name-span"
+                        id="vid-name-span"></span>, kuch khaas hai tere liye 🎨</h2>
+            </div>
+
+            <!-- Video container with glow border -->
+            <div class="vid-outer-glow">
+                <div class="vid-container" id="vid-container">
+                    <!-- Smoke wisps around video -->
+                    <div class="vid-wisp wisp1"></div>
+                    <div class="vid-wisp wisp2"></div>
+                    <div class="vid-wisp wisp3"></div>
+                    <div class="vid-wisp wisp4"></div>
+
+                    <video id="holi-video" class="holi-video" src="Holi_Animation_Video_Generation.mp4" playsinline
+                        muted preload="auto"></video>
+
+                    <!-- Sound overlay button -->
+                    <div class="sound-overlay" id="sound-overlay">
+                        <button class="sound-btn" id="sound-btn" onclick="toggleVideoSound()">
+                            <span class="sound-icon">🔊</span>
+                            <span class="sound-label">Play with Sound</span>
+                        </button>
+                    </div>
+
+                    <!-- Skip button -->
+                    <button class="skip-btn" id="skip-btn" onclick="skipVideo()">
+                        Skip ⏭
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="vid-progress-wrap">
+                <div class="vid-progress-bar" id="vid-progress-bar"></div>
+            </div>
+            <p class="vid-hint">Video khatam hone par surprise milega 😜</p>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     SECTION 3 – BALLOON JUMPSCARE
+═══════════════════════════════════════════════════════════ -->
+    <section id="section-jumpscare" class="section">
+        <div class="balloon-projectile" id="balloon-projectile">
+            <svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg" width="80" height="100">
+                <defs>
+                    <radialGradient id="bjGrad" cx="35%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#ff80d5" />
+                        <stop offset="60%" stop-color="#FF3CAC" />
+                        <stop offset="100%" stop-color="#a01865" />
+                    </radialGradient>
+                </defs>
+                <ellipse cx="40" cy="44" rx="38" ry="42" fill="url(#bjGrad)" />
+                <path d="M40 86 Q42 95 40 99 Q38 95 40 86" fill="#c0236b" />
+                <ellipse cx="26" cy="28" rx="13" ry="17" fill="white" opacity="0.3" transform="rotate(-20 26 28)" />
+                <circle cx="50" cy="38" rx="6" fill="white" opacity="0.12" />
+            </svg>
+        </div>
+
+        <!-- Multiple mini balloons around main one during jump -->
+        <div class="mini-balloon mb1"><svg viewBox="0 0 40 50" width="36">
+                <ellipse cx="20" cy="22" rx="18" ry="20" fill="#F7B731" />
+                <ellipse cx="14" cy="14" rx="6" ry="8" fill="rgba(255,255,255,0.3)" />
+                <path d="M20 42 Q21 48 20 50 Q19 48 20 42" fill="#c07800" />
+            </svg></div>
+        <div class="mini-balloon mb2"><svg viewBox="0 0 40 50" width="30">
+                <ellipse cx="20" cy="22" rx="18" ry="20" fill="#00C9FF" />
+                <ellipse cx="14" cy="14" rx="6" ry="8" fill="rgba(255,255,255,0.3)" />
+                <path d="M20 42 Q21 48 20 50 Q19 48 20 42" fill="#0070aa" />
+            </svg></div>
+        <div class="mini-balloon mb3"><svg viewBox="0 0 40 50" width="32">
+                <ellipse cx="20" cy="22" rx="18" ry="20" fill="#26de81" />
+                <ellipse cx="14" cy="14" rx="6" ry="8" fill="rgba(255,255,255,0.3)" />
+                <path d="M20 42 Q21 48 20 50 Q19 48 20 42" fill="#0a8040" />
+            </svg></div>
+
+        <div class="splash-overlay" id="splash-overlay">
+            <canvas id="splash-canvas"></canvas>
+        </div>
+        <div class="flash-overlay" id="flash-overlay"></div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     SECTION 4 – FINAL HOLI GREETING
+═══════════════════════════════════════════════════════════ -->
+    <section id="section-final" class="section">
+        <canvas id="confetti-canvas"></canvas>
+
+        <!-- Color burst rings -->
+        <div class="color-burst" id="color-burst">
+            <div class="burst-ring r1"></div>
+            <div class="burst-ring r2"></div>
+            <div class="burst-ring r3"></div>
+            <div class="burst-ring r4"></div>
+            <div class="burst-ring r5"></div>
+        </div>
+
+        <!-- Rang powder clouds -->
+        <div class="powder-cloud pc1"></div>
+        <div class="powder-cloud pc2"></div>
+        <div class="powder-cloud pc3"></div>
+        <div class="powder-cloud pc4"></div>
+        <div class="powder-cloud pc5"></div>
+        <div class="powder-cloud pc6"></div>
+
+        <!-- Final scene – small floating balloons -->
+        <div class="final-balloon fbl1"><svg viewBox="0 0 50 65" width="50">
+                <ellipse cx="25" cy="27" rx="23" ry="25" fill="#FF3CAC" />
+                <ellipse cx="18" cy="17" rx="8" ry="11" fill="rgba(255,255,255,0.3)" transform="rotate(-15 18 17)" />
+                <path d="M25 52 Q27 60 25 63 Q23 60 25 52" fill="#c0236b" />
+                <line x1="25" y1="63" x2="23" y2="80" stroke="#c0236b" stroke-width="1" />
+            </svg></div>
+        <div class="final-balloon fbl2"><svg viewBox="0 0 50 65" width="44">
+                <ellipse cx="25" cy="27" rx="23" ry="25" fill="#F7B731" />
+                <ellipse cx="18" cy="17" rx="8" ry="11" fill="rgba(255,255,255,0.3)" transform="rotate(-15 18 17)" />
+                <path d="M25 52 Q27 60 25 63 Q23 60 25 52" fill="#c07800" />
+                <line x1="25" y1="63" x2="24" y2="80" stroke="#c07800" stroke-width="1" />
+            </svg></div>
+        <div class="final-balloon fbl3"><svg viewBox="0 0 50 65" width="48">
+                <ellipse cx="25" cy="27" rx="23" ry="25" fill="#00C9FF" />
+                <ellipse cx="18" cy="17" rx="8" ry="11" fill="rgba(255,255,255,0.3)" transform="rotate(-15 18 17)" />
+                <path d="M25 52 Q27 60 25 63 Q23 60 25 52" fill="#0070aa" />
+                <line x1="25" y1="63" x2="26" y2="80" stroke="#0070aa" stroke-width="1" />
+            </svg></div>
+        <div class="final-balloon fbl4"><svg viewBox="0 0 50 65" width="42">
+                <ellipse cx="25" cy="27" rx="23" ry="25" fill="#26de81" />
+                <ellipse cx="18" cy="17" rx="8" ry="11" fill="rgba(255,255,255,0.3)" transform="rotate(-15 18 17)" />
+                <path d="M25 52 Q27 60 25 63 Q23 60 25 52" fill="#0a8040" />
+                <line x1="25" y1="63" x2="25" y2="80" stroke="#0a8040" stroke-width="1" />
+            </svg></div>
+
+        <!-- Pichkari decoration on final screen -->
+        <div class="final-pichkari fp-left" aria-hidden="true">
+            <svg viewBox="0 0 130 65" width="120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5" y="28" width="60" height="12" rx="6" fill="#FF3CAC" />
+                <path d="M 38 40 Q 41 52 48 52 Q 55 52 58 40" fill="none" stroke="#c0236b" stroke-width="3" />
+                <rect x="63" y="24" width="58" height="20" rx="9" fill="#FF3CAC" />
+                <rect x="118" y="20" width="12" height="28" rx="5" fill="#c0236b" />
+                <ellipse cx="28" cy="24" rx="22" ry="16" fill="#00C9FF" opacity="0.9" />
+                <ellipse cx="21" cy="17" rx="8" ry="6" fill="rgba(255,255,255,0.4)" />
+                <!-- Water stream -->
+                <path d="M130 30 Q145 15 160 25" stroke="#00C9FF" stroke-width="5" fill="none" stroke-linecap="round"
+                    opacity="0.8" />
+                <circle cx="162" cy="24" r="6" fill="#00C9FF" opacity="0.7" />
+                <circle cx="168" cy="18" r="5" fill="#26de81" opacity="0.65" />
+                <circle cx="170" cy="28" r="4" fill="#FF3CAC" opacity="0.6" />
+            </svg>
+        </div>
+
+        <div class="final-pichkari fp-right" aria-hidden="true">
+            <svg viewBox="0 0 130 65" width="120" xmlns="http://www.w3.org/2000/svg" style="transform:scaleX(-1)">
+                <rect x="5" y="28" width="60" height="12" rx="6" fill="#26de81" />
+                <path d="M 38 40 Q 41 52 48 52 Q 55 52 58 40" fill="none" stroke="#0a8040" stroke-width="3" />
+                <rect x="63" y="24" width="58" height="20" rx="9" fill="#26de81" />
+                <rect x="118" y="20" width="12" height="28" rx="5" fill="#0a8040" />
+                <ellipse cx="28" cy="24" rx="22" ry="16" fill="#F7B731" opacity="0.9" />
+                <ellipse cx="21" cy="17" rx="8" ry="6" fill="rgba(255,255,255,0.4)" />
+                <path d="M130 30 Q145 15 160 25" stroke="#26de81" stroke-width="5" fill="none" stroke-linecap="round"
+                    opacity="0.8" />
+                <circle cx="162" cy="24" r="6" fill="#26de81" opacity="0.7" />
+                <circle cx="168" cy="18" r="5" fill="#F7B731" opacity="0.65" />
+                <circle cx="170" cy="28" r="4" fill="#00C9FF" opacity="0.6" />
+            </svg>
+        </div>
+
+        <div class="final-content" id="final-content">
+            <div class="holi-rangoli">🌸</div>
+            <h1 class="final-greeting" id="final-greeting">
+                Happy Holi, <span class="name-highlight" id="final-name"></span>!
+            </h1>
+            <div class="holi-emoji-row">🌈 ❤️ 🎊 💛 💙</div>
+            <p class="subgreeting">Bura Na Mano, Holi Hai 😜</p>
+            <p class="love-note">Rangon ki tarah zindagi mein khushiyan bhari rahe! 🎨</p>
+
+            <div class="action-btns">
+                <button class="replay-btn" id="replay-btn" onclick="replayHoli()">
+                    🎨 Throw Again!
+                </button>
+                <button class="share-btn" id="share-btn" onclick="shareHoli()">
+                    📤 Share the Joy
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script src="jumpscare.js"></script>
+    <script src="video-section.js"></script>
+</body>
+
+</html>

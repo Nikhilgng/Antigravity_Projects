@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>जय बजरंगबली 🙏 | बजरंगबली साथ हैं</title>
+    <meta name="description" content="जब हिम्मत टूटने लगे — बजरंगबली साथ हैं। एक श्रद्धामय रील।" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Poppins:wght@300;600;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ══════════════════════════════════════
+       FULLSCREEN VIDEO BACKGROUND
+       ══════════════════════════════════════ -->
+    <div id="video-bg">
+        <video id="bg-video" autoplay muted loop playsinline>
+            <source src="hanuman_ji.mp4" type="video/mp4" />
+        </video>
+        <!-- Persistent dark overlay -->
+        <div id="video-overlay"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+       PARTICLE CANVAS
+       ══════════════════════════════════════ -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ══════════════════════════════════════
+       HOOK SCREEN (first 3 sec)
+       ══════════════════════════════════════ -->
+    <div id="hook-screen">
+        <div class="hook-inner">
+            <div class="hook-icon">🙏</div>
+            <p class="hook-main">स्क्रॉल मत करो</p>
+            <p class="hook-sub">अगर हनुमान जी में विश्वास है…</p>
+            <div class="hook-bar">
+                <div class="hook-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+       SCENES LAYER
+       ══════════════════════════════════════ -->
+    <div id="scenes-layer">
+
+        <!-- ─── SCENE 1: Dark Intro ─── -->
+        <div class="scene" id="scene1">
+            <div class="scene-inner top-center">
+                <div class="tag-line">🚩 किसी खास के लिए है ये वीडियो…</div>
+                <p class="main-text glow-saffron s1-line">जब हिम्मत<br />टूटने लगे…</p>
+                <p class="sub-text">…और अकेले खड़े हो तुम</p>
+            </div>
+            <div class="scene-inner bottom-center">
+                <div class="pulse-badge">👇 अंत तक देखो</div>
+            </div>
+        </div>
+
+        <!-- ─── SCENE 2: Fear Scene ─── -->
+        <div class="scene" id="scene2">
+            <div class="red-overlay-anim"></div>
+            <div class="scene-inner top-center">
+                <div class="quote-block red-quote">
+                    <span class="quote-icon">❝</span>
+                    <p class="main-text glow-red">जब डर हावी<br />होने लगे…</p>
+                </div>
+                <p class="sub-text">…और रात काटना मुश्किल लगे</p>
+            </div>
+            <div class="scene-inner bottom-center">
+                <div class="fear-stats">
+                    <div class="stat-pill">😔 अकेलापन</div>
+                    <div class="stat-pill">😰 घबराहट</div>
+                    <div class="stat-pill">💔 टूटन</div>
+                </div>
+                <p class="relate-text">…क्या तुम भी ऐसा महसूस करते हो?</p>
+            </div>
+        </div>
+
+        <!-- ─── SCENE 3: Hanuman Image Reveal ─── -->
+        <div class="scene" id="scene3">
+            <div class="scene-inner center-full">
+                <!-- Real Hanuman Ji Image from internet CDN -->
+                <div class="hanuman-frame">
+                    <div class="divine-ring ring-outer"></div>
+                    <div class="divine-ring ring-mid"></div>
+                    <div class="divine-ring ring-inner"></div>
+                    <div class="hanuman-img-wrap">
+                        <img id="hanuman-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Hanuman_Chalisa%2C_Illustration_73.jpg/800px-Hanuman_Chalisa%2C_Illustration_73.jpg"
+                            alt="हनुमान जी" class="hanuman-img"
+                            onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Hanuman-1.jpg/640px-Hanuman-1.jpg'" />
+                        <div class="img-glow-overlay"></div>
+                    </div>
+                </div>
+                <p class="main-text glow-gold recall-text">तब याद करो…</p>
+                <p class="sub-text">…उस शक्ति को जो हमेशा साथ है</p>
+            </div>
+        </div>
+
+        <!-- ─── SCENE 4: Power Reveal ─── -->
+        <div class="scene" id="scene4">
+            <div class="golden-burst"></div>
+            <div class="scene-inner top-center">
+                <div class="power-block">
+                    <p class="power-label">⚡ श्री बजरंगबली</p>
+                    <p class="main-text glow-gold big-reveal">बजरंगबली<br />साथ हैं 🙏</p>
+                </div>
+            </div>
+            <div class="scene-inner center-lower">
+                <div class="hanuman-chalisa-card">
+                    <p class="chalisa-title">हनुमान चालीसा</p>
+                    <p class="chalisa-line">"बुद्धिहीन तनु जानिके,<br />सुमिरो पवन कुमार।"</p>
+                    <p class="chalisa-line">"बल बुद्धि विद्या देहु मोहि,<br />हरहु कलेश विकार।।"</p>
+                </div>
+            </div>
+            <div class="scene-inner bottom-center">
+                <div class="trust-badges">
+                    <span class="trust-badge">🔱 शक्ति</span>
+                    <span class="trust-badge">📿 भक्ति</span>
+                    <span class="trust-badge">🙏 रक्षा</span>
+                    <span class="trust-badge">✨ आशीर्वाद</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── SCENE 5: Devotion Block ─── -->
+        <div class="scene" id="scene5">
+            <div class="scene-inner top-center">
+                <div class="devotion-header">
+                    <div class="om-symbol">ॐ</div>
+                    <p class="main-text glow-saffron">हनुमान जी की<br />5 शक्तियाँ</p>
+                </div>
+            </div>
+            <div class="scene-inner center-full power-list-wrap">
+                <ul class="power-list">
+                    <li class="power-item" style="--delay:0.1s">⚡ <strong>अजेय शक्ति</strong> — कोई भी बाधा तोड़ सकते
+                        हैं</li>
+                    <li class="power-item" style="--delay:0.3s">🛡️ <strong>कवच</strong> — हर बुरी नज़र से रक्षा</li>
+                    <li class="power-item" style="--delay:0.5s">🧠 <strong>बुद्धि</strong> — सही राह दिखाते हैं</li>
+                    <li class="power-item" style="--delay:0.7s">💪 <strong>हिम्मत</strong> — डर को दूर भगाते हैं</li>
+                    <li class="power-item" style="--delay:0.9s">❤️ <strong>भक्ति</strong> — मन को शांति देते हैं</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ─── SCENE 6: Grand Finale ─── -->
+        <div class="scene" id="scene6">
+            <div class="finale-burst"></div>
+            <div class="petals-container" id="petals"></div>
+            <div class="scene-inner center-full finale-content">
+                <div class="finale-logo">
+                    <div class="finale-ring"></div>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Hanuman_Chalisa%2C_Illustration_73.jpg/800px-Hanuman_Chalisa%2C_Illustration_73.jpg"
+                        alt="हनुमान जी" class="finale-thumb"
+                        onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Hanuman-1.jpg/640px-Hanuman-1.jpg'" />
+                </div>
+
+                <div class="jai-block">
+                    <p class="jai-text jai1">🙏 जय श्री राम 🙏</p>
+                    <p class="jai-text jai2">🚩 जय हनुमान 🚩</p>
+                </div>
+
+                <div class="blessing-card">
+                    <p class="blessing-text">
+                        "जो भी ये देख रहा है,<br />
+                        <strong>हनुमान जी उसकी रक्षा करें</strong> 🙏"
+                    </p>
+                </div>
+
+                <div class="engage-block">
+                    <p class="engage-title">💬 नीचे कमेंट करें:</p>
+                    <div class="comment-options">
+                        <div class="comment-pill">जय हनुमान 🙏</div>
+                        <div class="comment-pill">जय श्री राम 🚩</div>
+                    </div>
+                    <p class="share-cta">📲 इसे उन्हें भेजो जिन्हें हनुमान जी की ज़रूरत है ❤️</p>
+                </div>
+
+                <div class="like-reminder">
+                    <span class="like-icon">❤️</span> लाइक करके हनुमान जी को धन्यवाद दो
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /scenes-layer -->
+
+    <!-- ══════════════════════════════════════
+       PERSISTENT TOP BAR
+       ══════════════════════════════════════ -->
+    <div id="top-bar">
+        <span class="top-bar-text">🙏 जय बजरंगबली</span>
+        <div id="progress-bar">
+            <div id="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+       BOTTOM HUD
+       ══════════════════════════════════════ -->
+    <div id="bottom-hud">
+        <div id="scene-dots">
+            <span class="dot active" data-s="0"></span>
+            <span class="dot" data-s="1"></span>
+            <span class="dot" data-s="2"></span>
+            <span class="dot" data-s="3"></span>
+            <span class="dot" data-s="4"></span>
+            <span class="dot" data-s="5"></span>
+        </div>
+        <button id="replay-btn" onclick="startReel()">🔄 फिर से देखें</button>
+    </div>
+
+    <!-- ══════════════════════════════════════
+       MUTE TOGGLE
+       ══════════════════════════════════════ -->
+    <button id="mute-btn" onclick="toggleMute()" title="Sound Toggle">🔊</button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
